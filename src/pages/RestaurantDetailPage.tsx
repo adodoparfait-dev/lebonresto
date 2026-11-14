@@ -1,7 +1,7 @@
 import { ArrowLeft, Check, Clock, Minus, Plus, ShoppingBag } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { View } from "../App";
-import { RESTAURANTS } from "../data/restaurants";
+import { useRestaurants } from "../lib/useRestaurants";
 
 const STRIPE_TEST_PAYMENT_LINK = "https://buy.stripe.com/test_5kQ14n5W4cyWgI46Nu9ws00";
 
@@ -12,7 +12,8 @@ export default function RestaurantDetailPage({
   restaurantId: string;
   navigate: (v: View) => void;
 }) {
-  const restaurant = RESTAURANTS.find((r) => r.id === restaurantId);
+  const { restaurants } = useRestaurants();
+  const restaurant = restaurants?.find((r) => r.id === restaurantId);
   const [cart, setCart] = useState<Record<string, number>>({});
   const [confirmed, setConfirmed] = useState(false);
 
@@ -32,7 +33,9 @@ export default function RestaurantDetailPage({
   if (!restaurant) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-20 text-center">
-        <p className="text-[var(--ink-soft)]">Ce restaurant n'existe pas (ou plus).</p>
+        <p className="text-[var(--ink-soft)]">
+          {restaurants === null ? "Chargement..." : "Ce restaurant n'existe pas (ou plus)."}
+        </p>
         <button
           onClick={() => navigate({ name: "restaurants" })}
           className="mt-4 text-sm font-semibold text-[var(--wine)] underline"

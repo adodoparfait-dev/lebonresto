@@ -1,9 +1,11 @@
 import { ChevronRight, Heart, Smartphone, TrendingDown, UtensilsCrossed } from "lucide-react";
 import type { ReactNode } from "react";
 import type { View } from "../App";
-import { RESTAURANTS } from "../data/restaurants";
+import { useRestaurants } from "../lib/useRestaurants";
 
 export default function HomePage({ navigate }: { navigate: (v: View) => void }) {
+  const { restaurants } = useRestaurants();
+
   return (
     <div>
       {/* Hero */}
@@ -38,7 +40,7 @@ export default function HomePage({ navigate }: { navigate: (v: View) => void }) 
           </div>
 
           <div className="grid grid-cols-2 gap-3">
-            {RESTAURANTS.slice(0, 4).map((r) => (
+            {(restaurants ?? []).slice(0, 4).map((r) => (
               <button
                 key={r.id}
                 onClick={() => navigate({ name: "detail", restaurantId: r.id })}

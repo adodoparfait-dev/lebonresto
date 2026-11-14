@@ -1,16 +1,18 @@
 import { Clock, MapPin, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { View } from "../App";
-import { CUISINES, QUARTIERS, RESTAURANTS } from "../data/restaurants";
+import { CUISINES, QUARTIERS } from "../data/restaurants";
+import { useRestaurants } from "../lib/useRestaurants";
 
 export default function RestaurantsPage({ navigate }: { navigate: (v: View) => void }) {
+  const { restaurants, error } = useRestaurants();
   const [query, setQuery] = useState("");
   const [quartier, setQuartier] = useState<string | null>(null);
   const [cuisine, setCuisine] = useState<string | null>(null);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return RESTAURANTS.filter((r) => {
+    return (restaurants ?? []).filter((r) => {
       if (quartier && r.quartier !== quartier) return false;
       if (cuisine && r.cuisine !== cuisine) return false;
       if (q && !r.name.toLowerCase().includes(q) && !r.cuisine.toLowerCase().includes(q)) {
@@ -18,7 +20,15 @@ export default function RestaurantsPage({ navigate }: { navigate: (v: View) => v
       }
       return true;
     });
-  }, [query, quartier, cuisine]);
+  }, [restaurants, query, quartier, cuisine]);
+
+  if (error) {
+    return (
+      <div className="mx-auto max-w-2xl px-4 py-20 text-center text-[var(--ink-soft)]">
+        Impossible de charger les restaurants pour le moment. Réessaie dans un instant.
+      </div>
+    );
+  }
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
@@ -26,7 +36,7 @@ export default function RestaurantsPage({ navigate }: { navigate: (v: View) => v
         Restaurants à Lyon
       </h1>
       <p className="mt-2 text-[var(--ink-soft)]">
-        {RESTAURANTS.length} établissements partenaires, click &amp; collect sans frais de livraison.
+        {(restaurants ?? []).length} établissements partenaires, click &amp; collect sans frais de livraison.
       </p>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -54,7 +64,9 @@ export default function RestaurantsPage({ navigate }: { navigate: (v: View) => v
         ))}
       </div>
 
-      {filtered.length === 0 ? (
+      {restaurants === null ? (
+        <p className="mt-16 text-center text-[var(--ink-soft)]">Chargement des restaurants...</p>
+      ) : filtered.length === 0 ? (
         <p className="mt-16 text-center text-[var(--ink-soft)]">
           Aucun restaurant ne correspond à ta recherche.
         </p>

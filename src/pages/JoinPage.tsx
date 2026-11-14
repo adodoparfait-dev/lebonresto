@@ -64,6 +64,21 @@ export default function JoinPage() {
         </p>
       </div>
 
+      <div className="mx-auto mt-10 max-w-2xl rounded-2xl border border-[var(--wine)]/10 bg-white p-6 sm:p-8">
+        <p className="font-display text-lg italic leading-relaxed text-[var(--ink)]">
+          "Tout est parti d'une énième commande sur Uber Eats. En me mettant à la place du
+          restaurateur qui me livrait, j'ai fait un petit calcul : avec la commission prélevée,
+          il ne me connaissait pas, ne me fidéliserait sans doute jamais, et payait cher le
+          privilège d'être noyé parmi des milliers d'autres sur une plateforme qui n'est pas la
+          sienne. Lyon compte des dizaines de bouchons et de restaurants qui méritent mieux que
+          ça — une ville réputée pour sa gastronomie mérite une plateforme pensée pour elle. J'ai
+          fait mes armes en marketing et communication ici : LeBonResto, c'est ma façon de rendre
+          à cette ville un peu de ce qu'elle m'a donné — la passion de la cuisine, et l'envie
+          d'aider restaurateurs et clients à se retrouver sans intermédiaire."
+        </p>
+        <p className="mt-4 text-sm font-semibold text-[var(--wine)]">— Parfait, fondateur de LeBonResto</p>
+      </div>
+
       <div className="mt-10 grid gap-5 sm:grid-cols-3">
         {FORMULAS.map((f) => (
           <div

@@ -6,13 +6,15 @@ import RestaurantsPage from "./pages/RestaurantsPage";
 import RestaurantDetailPage from "./pages/RestaurantDetailPage";
 import HowItWorksPage from "./pages/HowItWorksPage";
 import JoinPage from "./pages/JoinPage";
+import MentionsLegalesPage from "./pages/MentionsLegalesPage";
 
 export type View =
   | { name: "accueil" }
   | { name: "restaurants" }
   | { name: "detail"; restaurantId: string }
   | { name: "comment" }
-  | { name: "rejoindre" };
+  | { name: "rejoindre" }
+  | { name: "mentions" };
 
 const NAV: { view: View; label: string }[] = [
   { view: { name: "accueil" }, label: "Accueil" },
@@ -99,6 +101,7 @@ export default function App() {
         )}
         {view.name === "comment" && <HowItWorksPage navigate={navigate} />}
         {view.name === "rejoindre" && <JoinPage />}
+        {view.name === "mentions" && <MentionsLegalesPage />}
       </main>
 
       <footer className="border-t border-[var(--wine)]/10 bg-[var(--cream-soft)] py-8">
@@ -109,6 +112,12 @@ export default function App() {
           </div>
           <p className="mt-1">La commande locale, par et pour les restaurateurs lyonnais.</p>
           <p className="mt-3 text-xs">Lyon, France.</p>
+          <button
+            onClick={() => navigate({ name: "mentions" })}
+            className="mt-2 text-xs underline hover:text-[var(--wine)]"
+          >
+            Mentions légales
+          </button>
         </div>
       </footer>
     </div>

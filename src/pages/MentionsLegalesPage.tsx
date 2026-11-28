@@ -11,7 +11,7 @@ export default function MentionsLegalesPage() {
         </p>
         <ul className="mt-3 space-y-1 text-sm text-[var(--ink-soft)]">
           <li>SIRET : 944 905 090 00014</li>
-          <li>Contact : adodoparfait@gmail.com</li>
+          <li>Contact : contact@lebonresto.fr</li>
           <li>Directeur de la publication : Kossi Parfait Adodo-Dahoue</li>
         </ul>
       </section>

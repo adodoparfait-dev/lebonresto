@@ -74,7 +74,7 @@ export default function JoinPage() {
           ça. Une ville réputée pour sa gastronomie mérite une plateforme pensée pour elle. J'ai
           fait mes armes en marketing et communication ici : LeBonResto, c'est ma façon de rendre
           à cette ville un peu de ce qu'elle m'a donné, la passion de la cuisine, et l'envie
-          d'aider restaurateurs et clients à se retrouver sans intermédiaire."
+          d'aider restaurateurs et clients à garder un contact direct."
         </p>
         <p className="mt-4 text-sm font-semibold text-[var(--wine)]">— Parfait, fondateur de LeBonResto</p>
       </div>

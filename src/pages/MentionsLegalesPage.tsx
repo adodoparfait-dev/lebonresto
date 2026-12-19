@@ -17,6 +17,7 @@ export default function MentionsLegalesPage() {
           <li>SIRET : 944 905 090 00014</li>
           <li>Contact : contact@lebonresto.fr</li>
           <li>Directeur de la publication : Kossi Parfait Adodo-Dahoue</li>
+          <li>TVA non applicable, article 293 B du Code général des impôts</li>
         </ul>
       </section>
 
@@ -42,9 +43,17 @@ export default function MentionsLegalesPage() {
         <p className="mt-2 text-[var(--ink-soft)]">
           Le formulaire de contact de la page "Rejoindre" collecte le nom du restaurant, une
           adresse email, un numéro de téléphone et un message optionnel, dans le seul but de
-          vous recontacter. Ces données sont transmises via le service tiers Formspree et ne
-          sont ni revendues ni utilisées à d'autres fins. Vous pouvez demander l'accès,
-          la rectification ou la suppression de vos données en écrivant à l'adresse de
+          vous recontacter. Ces données sont transmises via le service tiers Formspree.
+        </p>
+        <p className="mt-2 text-[var(--ink-soft)]">
+          Lors d'une commande, votre adresse email est transmise au restaurant partenaire
+          concerné, pour qu'il puisse vous recontacter et, si vous l'avez expressément accepté
+          via la case à cocher dédiée, vous proposer ses offres. Cette donnée n'est partagée
+          avec aucun autre restaurant ni aucun tiers.
+        </p>
+        <p className="mt-2 text-[var(--ink-soft)]">
+          Ces données ne sont ni revendues ni utilisées à d'autres fins. Vous pouvez demander
+          l'accès, la rectification ou la suppression de vos données en écrivant à l'adresse de
           contact ci-dessus.
         </p>
       </section>

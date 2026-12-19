@@ -8,6 +8,7 @@ import RestaurantDetailPage from "./pages/RestaurantDetailPage";
 import HowItWorksPage from "./pages/HowItWorksPage";
 import JoinPage from "./pages/JoinPage";
 import MentionsLegalesPage from "./pages/MentionsLegalesPage";
+import CGVPage from "./pages/CGVPage";
 
 const NAV = [
   { to: "/", label: "Accueil" },
@@ -100,6 +101,7 @@ export default function App() {
           <Route path="/comment" element={<HowItWorksPage />} />
           <Route path="/rejoindre" element={<JoinPage />} />
           <Route path="/mentions" element={<MentionsLegalesPage />} />
+          <Route path="/cgv" element={<CGVPage />} />
         </Routes>
       </main>
 
@@ -111,9 +113,14 @@ export default function App() {
           </div>
           <p className="mt-1">La commande locale, par et pour les restaurateurs lyonnais.</p>
           <p className="mt-3 text-xs">Lyon, France.</p>
-          <Link to="/mentions" className="mt-2 inline-block text-xs underline hover:text-[var(--wine)]">
-            Mentions légales
-          </Link>
+          <div className="mt-2 flex items-center justify-center gap-3 text-xs">
+            <Link to="/mentions" className="underline hover:text-[var(--wine)]">
+              Mentions légales
+            </Link>
+            <Link to="/cgv" className="underline hover:text-[var(--wine)]">
+              CGV
+            </Link>
+          </div>
         </div>
       </footer>
     </div>

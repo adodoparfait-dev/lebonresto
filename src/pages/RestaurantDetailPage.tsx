@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { useRestaurants } from "../lib/useRestaurants";
+import { supabase } from "../lib/supabase";
 
 const STRIPE_TEST_PAYMENT_LINK = "https://buy.stripe.com/test_5kQ14n5W4cyWgI46Nu9ws00";
 
@@ -12,6 +13,9 @@ export default function RestaurantDetailPage() {
   const restaurant = restaurants?.find((r) => r.id === id);
   const [cart, setCart] = useState<Record<string, number>>({});
   const [confirmed, setConfirmed] = useState(false);
+  const [email, setEmail] = useState("");
+  const [emailError, setEmailError] = useState(false);
+  const [consent, setConsent] = useState(false);
 
   useDocumentMeta(
     restaurant ? `${restaurant.name} — Commander en ligne | LeBonResto` : "LeBonResto",
@@ -56,6 +60,30 @@ export default function RestaurantDetailPage() {
       if (next[itemId] === 0) delete next[itemId];
       return next;
     });
+  }
+
+  function handleOrder(e: React.MouseEvent) {
+    e.preventDefault();
+    if (!email.trim() || !email.includes("@")) {
+      setEmailError(true);
+      return;
+    }
+    setEmailError(false);
+
+    supabase
+      .from("order_leads")
+      .insert({
+        restaurant_id: restaurant!.id,
+        email: email.trim(),
+        marketing_consent: consent,
+        total,
+      })
+      .then(({ error }) => {
+        if (error) console.error("Could not save order lead:", error.message);
+      });
+
+    window.open(STRIPE_TEST_PAYMENT_LINK, "_blank", "noopener,noreferrer");
+    setConfirmed(true);
   }
 
   if (confirmed) {
@@ -177,15 +205,38 @@ export default function RestaurantDetailPage() {
                   <span>Total</span>
                   <span>{total.toFixed(2)} €</span>
                 </div>
-                <a
-                  href={STRIPE_TEST_PAYMENT_LINK}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => setConfirmed(true)}
-                  className="mt-4 block w-full rounded-full bg-[var(--wine)] py-2.5 text-center text-sm font-semibold text-[var(--cream)] hover:bg-[var(--wine-dark)]"
+
+                <div className="mt-4 border-t border-[var(--wine)]/10 pt-4">
+                  <label className="text-xs font-semibold text-[var(--ink)]">Votre email (pour le reçu)</label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="vous@exemple.com"
+                    className={`mt-1 w-full rounded-lg border px-3 py-2 text-sm outline-none ${
+                      emailError ? "border-red-400" : "border-[var(--wine)]/15 focus:border-[var(--wine)]/40"
+                    }`}
+                  />
+                  {emailError && (
+                    <p className="mt-1 text-xs text-red-600">Entre une adresse email valide pour continuer.</p>
+                  )}
+                  <label className="mt-2 flex items-start gap-2 text-xs text-[var(--ink-soft)]">
+                    <input
+                      type="checkbox"
+                      checked={consent}
+                      onChange={(e) => setConsent(e.target.checked)}
+                      className="mt-0.5"
+                    />
+                    J'accepte de recevoir des offres de {restaurant.name} par email (facultatif).
+                  </label>
+                </div>
+
+                <button
+                  onClick={handleOrder}
+                  className="mt-4 w-full rounded-full bg-[var(--wine)] py-2.5 text-center text-sm font-semibold text-[var(--cream)] hover:bg-[var(--wine-dark)]"
                 >
                   Commander — retrait sur place
-                </a>
+                </button>
                 <p className="mt-2 text-center text-xs text-[var(--ink-soft)]">
                   Paiement en mode test Stripe. Utilise la carte 4242 4242 4242 4242, toute date future, tout CVC.
                 </p>

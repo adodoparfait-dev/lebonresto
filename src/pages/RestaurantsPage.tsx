@@ -1,14 +1,25 @@
 import { Clock, MapPin, Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import type { View } from "../App";
+import { Link, useSearchParams } from "react-router-dom";
 import { CUISINES, QUARTIERS } from "../data/restaurants";
+import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { useRestaurants } from "../lib/useRestaurants";
 
-export default function RestaurantsPage({ navigate }: { navigate: (v: View) => void }) {
+export default function RestaurantsPage() {
   const { restaurants, error } = useRestaurants();
   const [query, setQuery] = useState("");
-  const [quartier, setQuartier] = useState<string | null>(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const quartier = searchParams.get("quartier");
   const [cuisine, setCuisine] = useState<string | null>(null);
+
+  useDocumentMeta(
+    quartier ? `Restaurants à ${quartier} — LeBonResto` : "Restaurants à Lyon — LeBonResto",
+    "Restaurants lyonnais en click & collect, sans commission : parcourez les établissements partenaires par quartier ou par cuisine.",
+  );
+
+  function setQuartier(next: string | null) {
+    setSearchParams(next ? { quartier: next } : {});
+  }
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -73,9 +84,9 @@ export default function RestaurantsPage({ navigate }: { navigate: (v: View) => v
       ) : (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((r) => (
-            <button
+            <Link
               key={r.id}
-              onClick={() => navigate({ name: "detail", restaurantId: r.id })}
+              to={`/restaurant/${r.id}`}
               className="group overflow-hidden rounded-2xl border border-[var(--wine)]/10 bg-white text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             >
               <div
@@ -96,7 +107,7 @@ export default function RestaurantsPage({ navigate }: { navigate: (v: View) => v
                   </span>
                 </div>
               </div>
-            </button>
+            </Link>
           ))}
         </div>
       )}

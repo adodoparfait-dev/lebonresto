@@ -1,5 +1,6 @@
 import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { Link, Route, Routes, useLocation } from "react-router-dom";
 import Logo from "./components/Logo";
 import HomePage from "./pages/HomePage";
 import RestaurantsPage from "./pages/RestaurantsPage";
@@ -8,60 +9,56 @@ import HowItWorksPage from "./pages/HowItWorksPage";
 import JoinPage from "./pages/JoinPage";
 import MentionsLegalesPage from "./pages/MentionsLegalesPage";
 
-export type View =
-  | { name: "accueil" }
-  | { name: "restaurants" }
-  | { name: "detail"; restaurantId: string }
-  | { name: "comment" }
-  | { name: "rejoindre" }
-  | { name: "mentions" };
-
-const NAV: { view: View; label: string }[] = [
-  { view: { name: "accueil" }, label: "Accueil" },
-  { view: { name: "restaurants" }, label: "Restaurants" },
-  { view: { name: "comment" }, label: "Comment ça marche" },
+const NAV = [
+  { to: "/", label: "Accueil" },
+  { to: "/restaurants", label: "Restaurants" },
+  { to: "/comment", label: "Comment ça marche" },
 ];
 
-export default function App() {
-  const [view, setView] = useState<View>({ name: "accueil" });
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  function navigate(next: View) {
-    setView(next);
-    setMenuOpen(false);
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }
+  }, [pathname]);
+  return null;
+}
+
+export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation();
 
   return (
     <div className="flex min-h-screen flex-col">
+      <ScrollToTop />
       <header className="sticky top-0 z-40 border-b border-[var(--wine)]/10 bg-[var(--cream)]/95 backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6">
-          <button
-            onClick={() => navigate({ name: "accueil" })}
+          <Link
+            to="/"
+            onClick={() => setMenuOpen(false)}
             className="flex items-center gap-2 font-display text-xl font-semibold text-[var(--wine)]"
           >
             <Logo size={26} />
             LeBonResto
-          </button>
+          </Link>
 
           <nav className="hidden items-center gap-6 md:flex">
-            {NAV.map(({ view: v, label }) => (
-              <button
+            {NAV.map(({ to, label }) => (
+              <Link
                 key={label}
-                onClick={() => navigate(v)}
+                to={to}
                 className={`text-sm font-medium transition hover:text-[var(--wine)] ${
-                  view.name === v.name ? "text-[var(--wine)]" : "text-[var(--ink-soft)]"
+                  location.pathname === to ? "text-[var(--wine)]" : "text-[var(--ink-soft)]"
                 }`}
               >
                 {label}
-              </button>
+              </Link>
             ))}
-            <button
-              onClick={() => navigate({ name: "rejoindre" })}
+            <Link
+              to="/rejoindre"
               className="rounded-full bg-[var(--wine)] px-4 py-2 text-sm font-semibold text-[var(--cream)] transition hover:bg-[var(--wine-dark)]"
             >
               Rejoindre comme restaurateur
-            </button>
+            </Link>
           </nav>
 
           <button
@@ -74,34 +71,36 @@ export default function App() {
 
         {menuOpen && (
           <div className="flex flex-col gap-1 border-t border-[var(--wine)]/10 px-4 pb-4 md:hidden">
-            {NAV.map(({ view: v, label }) => (
-              <button
+            {NAV.map(({ to, label }) => (
+              <Link
                 key={label}
-                onClick={() => navigate(v)}
+                to={to}
+                onClick={() => setMenuOpen(false)}
                 className="rounded-lg px-2 py-2.5 text-left text-sm font-medium text-[var(--ink)] hover:bg-[var(--cream-soft)]"
               >
                 {label}
-              </button>
+              </Link>
             ))}
-            <button
-              onClick={() => navigate({ name: "rejoindre" })}
+            <Link
+              to="/rejoindre"
+              onClick={() => setMenuOpen(false)}
               className="mt-1 rounded-lg bg-[var(--wine)] px-2 py-2.5 text-left text-sm font-semibold text-[var(--cream)]"
             >
               Rejoindre comme restaurateur
-            </button>
+            </Link>
           </div>
         )}
       </header>
 
       <main className="flex-1">
-        {view.name === "accueil" && <HomePage navigate={navigate} />}
-        {view.name === "restaurants" && <RestaurantsPage navigate={navigate} />}
-        {view.name === "detail" && (
-          <RestaurantDetailPage restaurantId={view.restaurantId} navigate={navigate} />
-        )}
-        {view.name === "comment" && <HowItWorksPage navigate={navigate} />}
-        {view.name === "rejoindre" && <JoinPage />}
-        {view.name === "mentions" && <MentionsLegalesPage />}
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/restaurants" element={<RestaurantsPage />} />
+          <Route path="/restaurant/:id" element={<RestaurantDetailPage />} />
+          <Route path="/comment" element={<HowItWorksPage />} />
+          <Route path="/rejoindre" element={<JoinPage />} />
+          <Route path="/mentions" element={<MentionsLegalesPage />} />
+        </Routes>
       </main>
 
       <footer className="border-t border-[var(--wine)]/10 bg-[var(--cream-soft)] py-8">
@@ -112,12 +111,9 @@ export default function App() {
           </div>
           <p className="mt-1">La commande locale, par et pour les restaurateurs lyonnais.</p>
           <p className="mt-3 text-xs">Lyon, France.</p>
-          <button
-            onClick={() => navigate({ name: "mentions" })}
-            className="mt-2 text-xs underline hover:text-[var(--wine)]"
-          >
+          <Link to="/mentions" className="mt-2 inline-block text-xs underline hover:text-[var(--wine)]">
             Mentions légales
-          </button>
+          </Link>
         </div>
       </footer>
     </div>

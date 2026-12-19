@@ -1,21 +1,22 @@
 import { ArrowLeft, Check, Clock, Minus, Plus, ShoppingBag } from "lucide-react";
 import { useMemo, useState } from "react";
-import type { View } from "../App";
+import { Link, useParams } from "react-router-dom";
+import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { useRestaurants } from "../lib/useRestaurants";
 
 const STRIPE_TEST_PAYMENT_LINK = "https://buy.stripe.com/test_5kQ14n5W4cyWgI46Nu9ws00";
 
-export default function RestaurantDetailPage({
-  restaurantId,
-  navigate,
-}: {
-  restaurantId: string;
-  navigate: (v: View) => void;
-}) {
+export default function RestaurantDetailPage() {
+  const { id } = useParams<{ id: string }>();
   const { restaurants } = useRestaurants();
-  const restaurant = restaurants?.find((r) => r.id === restaurantId);
+  const restaurant = restaurants?.find((r) => r.id === id);
   const [cart, setCart] = useState<Record<string, number>>({});
   const [confirmed, setConfirmed] = useState(false);
+
+  useDocumentMeta(
+    restaurant ? `${restaurant.name} — Commander en ligne | LeBonResto` : "LeBonResto",
+    restaurant ? `${restaurant.pitch} Click & collect, retrait en ~${restaurant.pickupMinutes} min, ${restaurant.address}.` : undefined,
+  );
 
   const categories = useMemo(() => {
     if (!restaurant) return [];
@@ -36,12 +37,9 @@ export default function RestaurantDetailPage({
         <p className="text-[var(--ink-soft)]">
           {restaurants === null ? "Chargement..." : "Ce restaurant n'existe pas (ou plus)."}
         </p>
-        <button
-          onClick={() => navigate({ name: "restaurants" })}
-          className="mt-4 text-sm font-semibold text-[var(--wine)] underline"
-        >
+        <Link to="/restaurants" className="mt-4 inline-block text-sm font-semibold text-[var(--wine)] underline">
           Retour aux restaurants
-        </button>
+        </Link>
       </div>
     );
   }
@@ -73,12 +71,12 @@ export default function RestaurantDetailPage({
           Une fois le paiement test confirmé, {restaurant.name} recevrait ta commande de{" "}
           {total.toFixed(2)}&nbsp;€ et la préparerait pour un retrait dans ~{restaurant.pickupMinutes} minutes.
         </p>
-        <button
-          onClick={() => navigate({ name: "restaurants" })}
+        <Link
+          to="/restaurants"
           className="mt-6 rounded-full bg-[var(--wine)] px-6 py-3 text-sm font-semibold text-[var(--cream)]"
         >
           Voir d'autres restaurants
-        </button>
+        </Link>
       </div>
     );
   }
@@ -87,12 +85,12 @@ export default function RestaurantDetailPage({
     <div>
       <div className="h-36 sm:h-44" style={{ background: restaurant.color }} />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <button
-          onClick={() => navigate({ name: "restaurants" })}
+        <Link
+          to="/restaurants"
           className="mt-4 flex items-center gap-1 text-sm font-medium text-[var(--ink-soft)] hover:text-[var(--wine)]"
         >
           <ArrowLeft size={15} /> Tous les restaurants
-        </button>
+        </Link>
 
         <div className="mt-3 flex flex-wrap items-end justify-between gap-3 border-b border-[var(--wine)]/10 pb-6">
           <div>

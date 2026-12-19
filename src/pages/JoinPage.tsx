@@ -1,5 +1,6 @@
 import { Check, Mail, Phone, TriangleAlert } from "lucide-react";
 import { useState, type FormEvent } from "react";
+import { useDocumentMeta } from "../lib/useDocumentMeta";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mljbendz";
 
@@ -26,6 +27,11 @@ const FORMULAS = [
 ];
 
 export default function JoinPage() {
+  useDocumentMeta(
+    "Rejoignez les restaurants partenaires — LeBonResto",
+    "Un abonnement à prix fixe, zéro commission sur vos ventes, et vos clients qui restent les vôtres.",
+  );
+
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);

@@ -1,9 +1,15 @@
 import { Megaphone, Smartphone, Store, UtensilsCrossed } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import type { View } from "../App";
+import { Link } from "react-router-dom";
+import { useDocumentMeta } from "../lib/useDocumentMeta";
 
-export default function HowItWorksPage({ navigate }: { navigate: (v: View) => void }) {
+export default function HowItWorksPage() {
   const [tab, setTab] = useState<"clients" | "restaurateurs">("clients");
+
+  useDocumentMeta(
+    "Comment ça marche — LeBonResto",
+    "Comment commander en click & collect chez les restaurants lyonnais partenaires, et comment un restaurateur rejoint LeBonResto.",
+  );
 
   return (
     <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6">
@@ -75,12 +81,12 @@ export default function HowItWorksPage({ navigate }: { navigate: (v: View) => vo
       )}
 
       <div className="mt-14 text-center">
-        <button
-          onClick={() => navigate(tab === "clients" ? { name: "restaurants" } : { name: "rejoindre" })}
-          className="rounded-full bg-[var(--wine)] px-6 py-3 text-sm font-semibold text-[var(--cream)] hover:bg-[var(--wine-dark)]"
+        <Link
+          to={tab === "clients" ? "/restaurants" : "/rejoindre"}
+          className="inline-block rounded-full bg-[var(--wine)] px-6 py-3 text-sm font-semibold text-[var(--cream)] hover:bg-[var(--wine-dark)]"
         >
           {tab === "clients" ? "Voir les restaurants" : "Voir les formules restaurateurs"}
-        </button>
+        </Link>
       </div>
     </div>
   );

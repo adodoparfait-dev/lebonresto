@@ -1,4 +1,8 @@
+import { useDocumentMeta } from "../lib/useDocumentMeta";
+
 export default function MentionsLegalesPage() {
+  useDocumentMeta("Mentions légales — LeBonResto");
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
       <h1 className="font-display text-3xl font-semibold text-[var(--ink)]">Mentions légales</h1>

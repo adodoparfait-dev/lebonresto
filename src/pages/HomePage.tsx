@@ -1,10 +1,16 @@
 import { ChevronRight, Heart, Smartphone, TrendingDown, UtensilsCrossed } from "lucide-react";
 import type { ReactNode } from "react";
-import type { View } from "../App";
+import { Link } from "react-router-dom";
+import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { useRestaurants } from "../lib/useRestaurants";
 
-export default function HomePage({ navigate }: { navigate: (v: View) => void }) {
+export default function HomePage() {
   const { restaurants } = useRestaurants();
+
+  useDocumentMeta(
+    "LeBonResto — Commande locale à Lyon",
+    "Click & collect sans commission pour les restaurants lyonnais : prix fixe mensuel, zéro intermédiaire sur vos ventes, vos clients restent les vôtres.",
+  );
 
   return (
     <div>
@@ -24,26 +30,26 @@ export default function HomePage({ navigate }: { navigate: (v: View) => void }) 
               outils pour que chaque restaurateur garde la main sur sa clientèle.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                onClick={() => navigate({ name: "restaurants" })}
+              <Link
+                to="/restaurants"
                 className="rounded-full bg-[var(--wine)] px-6 py-3 text-sm font-semibold text-[var(--cream)] transition hover:bg-[var(--wine-dark)]"
               >
                 Découvrir les restaurants
-              </button>
-              <button
-                onClick={() => navigate({ name: "rejoindre" })}
+              </Link>
+              <Link
+                to="/rejoindre"
                 className="flex items-center gap-1 rounded-full border border-[var(--wine)]/30 px-6 py-3 text-sm font-semibold text-[var(--wine)] transition hover:bg-[var(--wine)]/5"
               >
                 Je suis restaurateur <ChevronRight size={16} />
-              </button>
+              </Link>
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             {(restaurants ?? []).slice(0, 4).map((r) => (
-              <button
+              <Link
                 key={r.id}
-                onClick={() => navigate({ name: "detail", restaurantId: r.id })}
+                to={`/restaurant/${r.id}`}
                 className="group overflow-hidden rounded-2xl border border-[var(--wine)]/10 bg-white text-left shadow-sm transition hover:shadow-md"
               >
                 <div
@@ -56,7 +62,7 @@ export default function HomePage({ navigate }: { navigate: (v: View) => void }) 
                   <p className="truncate text-sm font-semibold text-[var(--ink)]">{r.name}</p>
                   <p className="truncate text-xs text-[var(--ink-soft)]">{r.quartier}</p>
                 </div>
-              </button>
+              </Link>
             ))}
           </div>
         </div>
@@ -120,12 +126,12 @@ export default function HomePage({ navigate }: { navigate: (v: View) => void }) 
           Rejoignez les premiers établissements partenaires et gardez la relation
           avec vos clients.
         </p>
-        <button
-          onClick={() => navigate({ name: "rejoindre" })}
-          className="mt-6 rounded-full bg-[var(--wine)] px-6 py-3 text-sm font-semibold text-[var(--cream)] transition hover:bg-[var(--wine-dark)]"
+        <Link
+          to="/rejoindre"
+          className="mt-6 inline-block rounded-full bg-[var(--wine)] px-6 py-3 text-sm font-semibold text-[var(--cream)] transition hover:bg-[var(--wine-dark)]"
         >
           Voir les formules
-        </button>
+        </Link>
       </section>
     </div>
   );

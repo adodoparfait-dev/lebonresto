@@ -1,6 +1,7 @@
 import { Check, Mail, Phone, TriangleAlert } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
+import LossCalculator from "../components/LossCalculator";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mljbendz";
 
@@ -83,6 +84,10 @@ export default function JoinPage() {
           d'aider restaurateurs et clients à garder un contact direct."
         </p>
         <p className="mt-4 text-sm font-semibold text-[var(--wine)]">— Parfait, fondateur de LeBonResto</p>
+      </div>
+
+      <div className="mx-auto mt-10 max-w-2xl">
+        <LossCalculator />
       </div>
 
       <div className="mt-10 grid gap-5 sm:grid-cols-3">

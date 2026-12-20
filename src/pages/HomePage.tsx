@@ -19,7 +19,7 @@ export default function HomePage() {
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
           />
-          <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-black/50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white backdrop-blur">
+          <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[var(--olive)] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
             <UtensilsCrossed size={13} /> Fait à Lyon
           </span>
         </div>

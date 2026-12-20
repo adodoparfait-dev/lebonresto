@@ -89,6 +89,7 @@ export default function RestaurantsPage() {
             active={dietary.includes(tag)}
             onClick={() => toggleDietary(tag)}
             subtle
+            accent="olive"
           />
         ))}
       </div>
@@ -129,7 +130,7 @@ export default function RestaurantsPage() {
                     {r.dietary.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-[var(--wine)]/15 px-2 py-0.5 text-[11px] text-[var(--ink-soft)]"
+                        className="rounded-full border border-[var(--olive)]/30 bg-[var(--olive)]/10 px-2 py-0.5 text-[11px] font-medium text-[var(--olive)]"
                       >
                         {tag}
                       </span>
@@ -150,18 +151,24 @@ function FilterChip({
   active,
   onClick,
   subtle,
+  accent,
 }: {
   label: string;
   active: boolean;
   onClick: () => void;
   subtle?: boolean;
+  accent?: "wine" | "olive";
 }) {
+  const activeClass =
+    accent === "olive"
+      ? "border-[var(--olive)] bg-[var(--olive)] text-[var(--cream)]"
+      : "border-[var(--wine)] bg-[var(--wine)] text-[var(--cream)]";
   return (
     <button
       onClick={onClick}
       className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
         active
-          ? "border-[var(--wine)] bg-[var(--wine)] text-[var(--cream)]"
+          ? activeClass
           : subtle
             ? "border-[var(--wine)]/10 bg-white text-[var(--ink-soft)] hover:border-[var(--wine)]/30"
             : "border-[var(--wine)]/20 bg-white text-[var(--ink)] hover:border-[var(--wine)]/40"

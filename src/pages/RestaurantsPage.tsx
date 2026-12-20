@@ -110,7 +110,7 @@ export default function RestaurantsPage() {
               <RestaurantPhoto restaurant={r} className="h-28 w-full text-3xl" />
               <div className="p-4">
                 <p className="font-display text-lg font-black text-[var(--ink)]">{r.name}</p>
-                <p className="mt-0.5 font-display text-sm italic text-[var(--wine)]">{r.cuisine}</p>
+                <p className="mt-0.5 font-display text-sm italic text-[var(--olive)]">{r.cuisine}</p>
                 <div className="mt-3 flex items-center gap-3 text-xs text-[var(--ink-soft)]">
                   <span className="flex items-center gap-1">
                     <MapPin size={12} /> {r.quartier}

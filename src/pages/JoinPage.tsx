@@ -70,25 +70,9 @@ export default function JoinPage() {
           Un prix fixe, pas de commission, et vos clients qui restent les vôtres.
           Installation offerte pour les premiers restaurants partenaires.
         </p>
-      </div>
-
-      <div className="mt-10">
-        <FounderCard />
-      </div>
-
-      <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-[var(--wine)]/10 bg-white p-6 sm:p-8">
-        <p className="font-display text-lg italic leading-relaxed text-[var(--ink)]">
-          "Tout est parti d'une énième commande sur Uber Eats. En me mettant à la place du
-          restaurateur qui me livrait, j'ai fait un petit calcul : avec la commission prélevée,
-          il ne me connaissait pas, ne me fidéliserait sans doute jamais, et payait cher le
-          privilège d'être noyé parmi des milliers d'autres sur une plateforme qui n'est pas la
-          sienne. Lyon compte des dizaines de bouchons et de restaurants qui méritent mieux que
-          ça. Une ville réputée pour sa gastronomie mérite une plateforme pensée pour elle. J'ai
-          fait mes armes en marketing et communication ici : LeBonResto, c'est ma façon de rendre
-          à cette ville un peu de ce qu'elle m'a donné, la passion de la cuisine, et l'envie
-          d'aider restaurateurs et clients à garder un contact direct."
+        <p className="mx-auto mt-2 max-w-xl text-xs text-[var(--ink-soft)]/70">
+          Seuls les frais de carte bancaire s'appliquent, comme partout — et c'est le client qui les règle au paiement, pas vous.
         </p>
-        <p className="mt-4 text-sm font-semibold text-[var(--wine)]">— Parfait, fondateur de LeBonResto</p>
       </div>
 
       <div className="mx-auto mt-10 max-w-2xl">
@@ -128,6 +112,16 @@ export default function JoinPage() {
             </ul>
           </div>
         ))}
+      </div>
+
+      <div className="mx-auto mt-16 max-w-2xl text-center">
+        <FounderCard />
+        <p className="mx-auto mt-6 max-w-xl font-display text-lg italic leading-relaxed text-[var(--ink)]">
+          "Tout est parti d'une énième commande sur Uber Eats, et d'un petit calcul : le
+          restaurateur payait cher pour être noyé parmi des milliers d'autres, sans jamais
+          connaître ses clients. Lyon mérite une plateforme pensée pour elle."
+        </p>
+        <p className="mt-3 text-sm font-semibold text-[var(--wine)]">— Parfait, fondateur de LeBonResto</p>
       </div>
 
       <div className="mx-auto mt-16 max-w-xl">

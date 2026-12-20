@@ -68,6 +68,9 @@ export default function LossCalculator() {
             <p className="mt-3 text-sm text-[var(--gold)]">
               Avec LeBonResto : zéro commission, un abonnement à prix fixe dès 29&nbsp;€/mois. Vous gardez cet argent.
             </p>
+            <p className="mt-2 text-xs text-[var(--cream)]/60">
+              Seuls les frais de carte bancaire restent, comme partout — réglés par le client, pas prélevés sur vos ventes.
+            </p>
           </>
         ) : (
           <p className="text-sm text-[var(--cream)]/70">

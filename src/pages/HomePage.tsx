@@ -1,4 +1,4 @@
-import { ChevronRight, Heart, Smartphone, TrendingDown, UtensilsCrossed } from "lucide-react";
+import { ChevronRight, Clock, MapPin, Smartphone, UtensilsCrossed } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import RestaurantPhoto from "../components/RestaurantPhoto";
@@ -64,51 +64,24 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Problème / solution */}
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="grid gap-8 md:grid-cols-2">
-          <div className="rounded-2xl border border-[var(--wine)]/10 bg-white p-6">
-            <h2 className="font-display text-xl font-semibold text-[var(--ink)]">
-              Le problème des grandes plateformes
-            </h2>
-            <ul className="mt-4 space-y-3 text-[var(--ink-soft)]">
-              <li>— Jusqu'à 30&nbsp;% de commission prélevée sur chaque commande.</li>
-              <li>— Les données clients restent chez la plateforme, pas chez le restaurant.</li>
-              <li>— Des milliers d'établissements mis en concurrence sans visibilité locale.</li>
-            </ul>
-          </div>
-          <div className="rounded-2xl border border-[var(--wine)]/10 bg-[var(--wine)] p-6 text-[var(--cream)]">
-            <h2 className="font-display text-xl font-semibold">Ce que propose LeBonResto</h2>
-            <ul className="mt-4 space-y-3 text-[var(--cream)]/90">
-              <li>— Un prix fixe mensuel, jamais de commission sur les ventes.</li>
-              <li>— Le restaurateur garde ses clients : emails, promos, fidélité.</li>
-              <li>— Une plateforme pensée pour Lyon, pas noyée dans une offre nationale.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Avantages */}
+      {/* Pourquoi commander ici */}
       <section className="border-y border-[var(--wine)]/10 bg-[var(--cream-soft)] py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <h2 className="text-center font-display text-2xl font-semibold text-[var(--ink)]">
-            Plus humain, plus local
-          </h2>
-          <div className="mt-10 grid gap-8 sm:grid-cols-3">
+          <div className="grid gap-8 sm:grid-cols-3">
             <Feature
-              icon={<TrendingDown size={22} />}
-              title="Prix fixe"
-              description="29 à 99 €/mois selon la formule, quel que soit le nombre de commandes."
+              icon={<MapPin size={22} />}
+              title="Vrais restos lyonnais"
+              description="Des adresses de quartier, pas des dark kitchens anonymes."
             />
             <Feature
-              icon={<Heart size={22} />}
-              title="Fidélisation"
-              description="Emailing et promos pour faire revenir vos clients, sans intermédiaire."
+              icon={<Clock size={22} />}
+              title="Prêt à l'heure"
+              description="Vous commandez, on vous dit quand c'est prêt. Zéro attente au comptoir."
             />
             <Feature
               icon={<Smartphone size={22} />}
-              title="Click & collect simple"
-              description="Les clients commandent et récupèrent sur place, sans frais de livraison."
+              title="Sans frais caché"
+              description="Retrait sur place, pas de frais de livraison sur votre ticket."
             />
           </div>
         </div>
@@ -119,8 +92,7 @@ export default function HomePage() {
           Vous tenez un restaurant à Lyon ?
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-[var(--ink-soft)]">
-          Rejoignez les premiers établissements partenaires et gardez la relation
-          avec vos clients.
+          Prix fixe, zéro commission sur vos ventes, et vos clients qui restent les vôtres.
         </p>
         <Link
           to="/rejoindre"

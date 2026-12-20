@@ -14,7 +14,7 @@ export default function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden">
         <img
-          src="/hero-scallop.jpg"
+          src="/hero-chef.jpg"
           alt=""
           className="absolute inset-0 h-full w-full object-cover"
         />

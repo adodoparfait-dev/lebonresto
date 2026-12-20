@@ -25,12 +25,11 @@ export default function HomePage() {
               <UtensilsCrossed size={13} /> Fait à Lyon
             </span>
             <h1 className="mt-4 font-display text-4xl font-semibold leading-tight text-white sm:text-5xl">
-              La commande en ligne qui profite aux restaurants lyonnais,
+              La commande locale qui profite à Lyon,
               <span className="text-[var(--gold)]"> pas aux plateformes.</span>
             </h1>
             <p className="mt-5 max-w-lg text-lg text-white/85">
-              Click &amp; collect, prix fixe plutôt que 30&nbsp;% de commission, et des
-              outils pour que chaque restaurateur garde la main sur sa clientèle.
+              Click &amp; collect à prix fixe, zéro commission pour les restaurants.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link

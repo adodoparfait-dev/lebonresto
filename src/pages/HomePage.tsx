@@ -16,11 +16,11 @@ export default function HomePage() {
         <img
           src="/hero-scallop.jpg"
           alt=""
-          className="absolute inset-0 h-full w-full scale-105 object-cover blur-[2px] sm:blur-none"
+          className="absolute inset-0 h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-black/60 sm:bg-gradient-to-r sm:from-black/80 sm:via-black/55 sm:to-black/20" />
+        <div className="absolute inset-0 bg-black/45 sm:bg-gradient-to-r sm:from-black/80 sm:via-black/55 sm:to-black/20" />
         <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-32">
-          <div className="max-w-xl">
+          <div className="max-w-xl [text-shadow:0_2px_12px_rgb(0_0_0_/_0.6)] sm:[text-shadow:none]">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--cream)] backdrop-blur">
               <UtensilsCrossed size={13} /> Fait à Lyon
             </span>

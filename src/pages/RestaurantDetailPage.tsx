@@ -131,7 +131,7 @@ export default function RestaurantDetailPage() {
             <p className="mt-2 text-sm text-[var(--ink-soft)]">{restaurant.address}</p>
           </div>
           <div className="flex flex-col items-end gap-1.5">
-            <span className="flex items-center gap-1.5 rounded-full bg-[var(--cream-soft)] px-3 py-1.5 text-sm text-[var(--ink-soft)]">
+            <span className="flex items-center gap-1.5 rounded-full bg-[var(--olive)]/10 px-3 py-1.5 text-sm font-medium text-[var(--olive)]">
               <Clock size={14} /> Retrait en ~{effectivePickupMinutes(restaurant)} min
             </span>
             {restaurant.rushMode && (

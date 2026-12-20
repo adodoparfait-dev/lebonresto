@@ -75,10 +75,6 @@ export default function JoinPage() {
         </p>
       </div>
 
-      <div className="mx-auto mt-10 max-w-2xl">
-        <LossCalculator />
-      </div>
-
       <div className="mt-10 grid gap-5 sm:grid-cols-3">
         {FORMULAS.map((f) => (
           <div
@@ -112,6 +108,10 @@ export default function JoinPage() {
             </ul>
           </div>
         ))}
+      </div>
+
+      <div className="mx-auto mt-10 max-w-2xl">
+        <LossCalculator />
       </div>
 
       <div className="mx-auto mt-16 max-w-2xl text-center">

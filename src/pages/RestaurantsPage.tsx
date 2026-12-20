@@ -2,7 +2,7 @@ import { Clock, MapPin, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import RestaurantPhoto from "../components/RestaurantPhoto";
-import { CUISINES, QUARTIERS } from "../data/restaurants";
+import { CUISINES, QUARTIERS, effectivePickupMinutes } from "../data/restaurants";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { useRestaurants } from "../lib/useRestaurants";
 
@@ -99,8 +99,13 @@ export default function RestaurantsPage() {
                     <MapPin size={12} /> {r.quartier}
                   </span>
                   <span className="flex items-center gap-1">
-                    <Clock size={12} /> ~{r.pickupMinutes} min
+                    <Clock size={12} /> ~{effectivePickupMinutes(r)} min
                   </span>
+                  {r.rushMode && (
+                    <span className="rounded-full bg-[var(--gold)]/15 px-2 py-0.5 font-medium text-[var(--wine)]">
+                      Forte affluence
+                    </span>
+                  )}
                 </div>
               </div>
             </Link>

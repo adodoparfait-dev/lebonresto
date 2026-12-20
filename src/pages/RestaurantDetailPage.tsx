@@ -5,6 +5,7 @@ import RestaurantPhoto from "../components/RestaurantPhoto";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { useRestaurants } from "../lib/useRestaurants";
 import { supabase } from "../lib/supabase";
+import { effectivePickupMinutes } from "../data/restaurants";
 
 const STRIPE_TEST_PAYMENT_LINK = "https://buy.stripe.com/test_5kQ14n5W4cyWgI46Nu9ws00";
 
@@ -20,7 +21,9 @@ export default function RestaurantDetailPage() {
 
   useDocumentMeta(
     restaurant ? `${restaurant.name} — Commander en ligne | LeBonResto` : "LeBonResto",
-    restaurant ? `${restaurant.pitch} Click & collect, retrait en ~${restaurant.pickupMinutes} min, ${restaurant.address}.` : undefined,
+    restaurant
+      ? `${restaurant.pitch} Click & collect, retrait en ~${effectivePickupMinutes(restaurant)} min, ${restaurant.address}.`
+      : undefined,
   );
 
   const categories = useMemo(() => {
@@ -98,7 +101,7 @@ export default function RestaurantDetailPage() {
         </h1>
         <p className="mt-2 text-[var(--ink-soft)]">
           Une fois le paiement test confirmé, {restaurant.name} recevrait ta commande de{" "}
-          {total.toFixed(2)}&nbsp;€ et la préparerait pour un retrait dans ~{restaurant.pickupMinutes} minutes.
+          {total.toFixed(2)}&nbsp;€ et la préparerait pour un retrait dans ~{effectivePickupMinutes(restaurant)} minutes.
         </p>
         <Link
           to="/restaurants"
@@ -127,9 +130,16 @@ export default function RestaurantDetailPage() {
             <p className="mt-1 text-[var(--ink-soft)]">{restaurant.pitch}</p>
             <p className="mt-2 text-sm text-[var(--ink-soft)]">{restaurant.address}</p>
           </div>
-          <span className="flex items-center gap-1.5 rounded-full bg-[var(--cream-soft)] px-3 py-1.5 text-sm text-[var(--ink-soft)]">
-            <Clock size={14} /> Retrait en ~{restaurant.pickupMinutes} min
-          </span>
+          <div className="flex flex-col items-end gap-1.5">
+            <span className="flex items-center gap-1.5 rounded-full bg-[var(--cream-soft)] px-3 py-1.5 text-sm text-[var(--ink-soft)]">
+              <Clock size={14} /> Retrait en ~{effectivePickupMinutes(restaurant)} min
+            </span>
+            {restaurant.rushMode && (
+              <span className="rounded-full bg-[var(--gold)]/15 px-3 py-1 text-xs font-medium text-[var(--wine)]">
+                Forte affluence en ce moment
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="grid gap-10 py-8 lg:grid-cols-[1fr_320px]">

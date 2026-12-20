@@ -9,6 +9,7 @@ import HowItWorksPage from "./pages/HowItWorksPage";
 import JoinPage from "./pages/JoinPage";
 import MentionsLegalesPage from "./pages/MentionsLegalesPage";
 import CGVPage from "./pages/CGVPage";
+import AdminRushPage from "./pages/AdminRushPage";
 
 const NAV = [
   { to: "/", label: "Accueil" },
@@ -109,6 +110,7 @@ export default function App() {
           <Route path="/rejoindre" element={<JoinPage />} />
           <Route path="/mentions" element={<MentionsLegalesPage />} />
           <Route path="/cgv" element={<CGVPage />} />
+          <Route path="/admin/rush" element={<AdminRushPage />} />
         </Routes>
       </main>
 

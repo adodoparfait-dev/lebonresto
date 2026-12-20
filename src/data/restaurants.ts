@@ -15,7 +15,12 @@ export interface Restaurant {
   pitch: string;
   color: string; // accent hex for the restaurant's card/header
   pickupMinutes: number;
+  rushMode: boolean;
   menu: MenuItem[];
+}
+
+export function effectivePickupMinutes(r: Pick<Restaurant, "pickupMinutes" | "rushMode">) {
+  return r.rushMode ? r.pickupMinutes + 15 : r.pickupMinutes;
 }
 
 export const QUARTIERS = [

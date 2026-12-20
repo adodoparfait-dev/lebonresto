@@ -1,13 +1,9 @@
 import { ChevronRight, Clock, MapPin, Smartphone, UtensilsCrossed } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
-import RestaurantPhoto from "../components/RestaurantPhoto";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
-import { useRestaurants } from "../lib/useRestaurants";
 
 export default function HomePage() {
-  const { restaurants } = useRestaurants();
-
   useDocumentMeta(
     "LeBonResto — Commande locale à Lyon",
     "Click & collect sans commission pour les restaurants lyonnais : prix fixe mensuel, zéro intermédiaire sur vos ventes, vos clients restent les vôtres.",
@@ -16,50 +12,40 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-[var(--wine)]/10">
-        <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 sm:py-24 md:grid-cols-2 md:items-center">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[var(--wine)]/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--wine)]">
+      <section className="relative overflow-hidden">
+        <img
+          src="/menu-photos/le-bouchon-moderne.jpg"
+          alt=""
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/20" />
+        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-32">
+          <div className="max-w-xl">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--cream)] backdrop-blur">
               <UtensilsCrossed size={13} /> Fait à Lyon
             </span>
-            <h1 className="mt-4 font-display text-4xl font-semibold leading-tight text-[var(--ink)] sm:text-5xl">
+            <h1 className="mt-4 font-display text-4xl font-semibold leading-tight text-white sm:text-5xl">
               La commande en ligne qui profite aux restaurants lyonnais,
-              <span className="text-[var(--wine)]"> pas aux plateformes.</span>
+              <span className="text-[var(--gold)]"> pas aux plateformes.</span>
             </h1>
-            <p className="mt-5 max-w-lg text-lg text-[var(--ink-soft)]">
+            <p className="mt-5 max-w-lg text-lg text-white/85">
               Click &amp; collect, prix fixe plutôt que 30&nbsp;% de commission, et des
               outils pour que chaque restaurateur garde la main sur sa clientèle.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/restaurants"
-                className="rounded-full bg-[var(--wine)] px-6 py-3 text-sm font-semibold text-[var(--cream)] transition hover:bg-[var(--wine-dark)]"
+                className="rounded-full bg-[var(--gold)] px-6 py-3 text-sm font-semibold text-[var(--wine-dark)] transition hover:brightness-110"
               >
                 Découvrir les restaurants
               </Link>
               <Link
                 to="/rejoindre"
-                className="flex items-center gap-1 rounded-full border border-[var(--wine)]/30 px-6 py-3 text-sm font-semibold text-[var(--wine)] transition hover:bg-[var(--wine)]/5"
+                className="flex items-center gap-1 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
               >
                 Je suis restaurateur <ChevronRight size={16} />
               </Link>
             </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            {(restaurants ?? []).slice(0, 4).map((r) => (
-              <Link
-                key={r.id}
-                to={`/restaurant/${r.id}`}
-                className="group overflow-hidden rounded-2xl border border-[var(--wine)]/10 bg-white text-left shadow-sm transition hover:shadow-md"
-              >
-                <RestaurantPhoto restaurant={r} className="h-20 w-full text-2xl" />
-                <div className="p-3">
-                  <p className="truncate text-sm font-semibold text-[var(--ink)]">{r.name}</p>
-                  <p className="truncate text-xs text-[var(--ink-soft)]">{r.quartier}</p>
-                </div>
-              </Link>
-            ))}
           </div>
         </div>
       </section>

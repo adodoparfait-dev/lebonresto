@@ -12,39 +12,38 @@ export default function HomePage() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden">
-        <img
-          src="/hero-chef.jpg"
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-black/45 sm:bg-gradient-to-r sm:from-black/80 sm:via-black/55 sm:to-black/20" />
-        <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-32">
-          <div className="max-w-xl [text-shadow:0_2px_12px_rgb(0_0_0_/_0.6)] sm:[text-shadow:none]">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--cream)] backdrop-blur">
-              <UtensilsCrossed size={13} /> Fait à Lyon
-            </span>
-            <h1 className="mt-4 font-display text-4xl font-semibold leading-tight text-white sm:text-5xl">
-              La commande locale qui profite à Lyon,
-              <span className="text-[var(--gold)]"> pas aux plateformes.</span>
-            </h1>
-            <p className="mt-5 max-w-lg text-lg text-white/85">
-              Click &amp; collect à prix fixe, zéro commission pour les restaurants.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                to="/restaurants"
-                className="rounded-full bg-[var(--gold)] px-6 py-3 text-sm font-semibold text-[var(--wine-dark)] transition hover:brightness-110"
-              >
-                Découvrir les restaurants
-              </Link>
-              <Link
-                to="/rejoindre"
-                className="flex items-center gap-1 rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white transition hover:bg-white/10"
-              >
-                Je suis restaurateur <ChevronRight size={16} />
-              </Link>
-            </div>
+      <section className="border-b border-[var(--wine)]/10">
+        <div className="relative h-64 overflow-hidden sm:h-96">
+          <img
+            src="/hero-chef.jpg"
+            alt=""
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+          <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-black/50 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white backdrop-blur">
+            <UtensilsCrossed size={13} /> Fait à Lyon
+          </span>
+        </div>
+        <div className="mx-auto max-w-6xl px-4 py-10 text-center sm:px-6 sm:py-14">
+          <h1 className="font-display text-4xl font-semibold leading-tight text-[var(--ink)] sm:text-5xl">
+            La commande locale qui profite à Lyon,
+            <span className="text-[var(--wine)]"> pas aux plateformes.</span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-lg text-lg text-[var(--ink-soft)]">
+            Click &amp; collect à prix fixe, zéro commission pour les restaurants.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link
+              to="/restaurants"
+              className="rounded-full bg-[var(--wine)] px-6 py-3 text-sm font-semibold text-[var(--cream)] transition hover:bg-[var(--wine-dark)]"
+            >
+              Découvrir les restaurants
+            </Link>
+            <Link
+              to="/rejoindre"
+              className="flex items-center gap-1 rounded-full border border-[var(--wine)]/30 px-6 py-3 text-sm font-semibold text-[var(--wine)] transition hover:bg-[var(--wine)]/5"
+            >
+              Je suis restaurateur <ChevronRight size={16} />
+            </Link>
           </div>
         </div>
       </section>

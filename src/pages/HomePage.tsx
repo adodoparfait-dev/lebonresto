@@ -1,6 +1,7 @@
 import { ChevronRight, Heart, Smartphone, TrendingDown, UtensilsCrossed } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import RestaurantPhoto from "../components/RestaurantPhoto";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { useRestaurants } from "../lib/useRestaurants";
 
@@ -52,12 +53,7 @@ export default function HomePage() {
                 to={`/restaurant/${r.id}`}
                 className="group overflow-hidden rounded-2xl border border-[var(--wine)]/10 bg-white text-left shadow-sm transition hover:shadow-md"
               >
-                <div
-                  className="flex h-20 items-center justify-center text-2xl font-display font-semibold text-white"
-                  style={{ background: r.color }}
-                >
-                  {r.name.slice(0, 1)}
-                </div>
+                <RestaurantPhoto restaurant={r} className="h-20 w-full text-2xl" />
                 <div className="p-3">
                   <p className="truncate text-sm font-semibold text-[var(--ink)]">{r.name}</p>
                   <p className="truncate text-xs text-[var(--ink-soft)]">{r.quartier}</p>

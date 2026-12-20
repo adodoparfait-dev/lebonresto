@@ -1,6 +1,7 @@
 import { ArrowLeft, Check, Clock, Minus, Plus, ShoppingBag } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import RestaurantPhoto from "../components/RestaurantPhoto";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { useRestaurants } from "../lib/useRestaurants";
 import { supabase } from "../lib/supabase";
@@ -111,7 +112,7 @@ export default function RestaurantDetailPage() {
 
   return (
     <div>
-      <div className="h-36 sm:h-44" style={{ background: restaurant.color }} />
+      <RestaurantPhoto restaurant={restaurant} className="h-36 w-full text-3xl sm:h-44" />
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Link
           to="/restaurants"

@@ -16,11 +16,18 @@ const NAV = [
   { to: "/comment", label: "Comment ça marche" },
 ];
 
+declare global {
+  interface Window {
+    goatcounter?: { count: (opts?: { path?: string }) => void };
+  }
+}
+
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
-  }, [pathname]);
+    window.goatcounter?.count({ path: pathname + search });
+  }, [pathname, search]);
   return null;
 }
 

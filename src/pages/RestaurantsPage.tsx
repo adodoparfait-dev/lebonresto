@@ -1,6 +1,7 @@
 import { Clock, MapPin, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import RestaurantPhoto from "../components/RestaurantPhoto";
 import { CUISINES, QUARTIERS } from "../data/restaurants";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { useRestaurants } from "../lib/useRestaurants";
@@ -89,12 +90,7 @@ export default function RestaurantsPage() {
               to={`/restaurant/${r.id}`}
               className="group overflow-hidden rounded-2xl border border-[var(--wine)]/10 bg-white text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             >
-              <div
-                className="flex h-28 items-center justify-center font-display text-3xl font-semibold text-white"
-                style={{ background: r.color }}
-              >
-                {r.name.slice(0, 1)}
-              </div>
+              <RestaurantPhoto restaurant={r} className="h-28 w-full text-3xl" />
               <div className="p-4">
                 <p className="font-semibold text-[var(--ink)]">{r.name}</p>
                 <p className="mt-0.5 text-sm text-[var(--ink-soft)]">{r.cuisine}</p>

@@ -2,6 +2,7 @@ import { Check, Mail, Phone, TriangleAlert } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import LossCalculator from "../components/LossCalculator";
+import FounderCard from "../components/FounderCard";
 
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/mljbendz";
 
@@ -71,7 +72,11 @@ export default function JoinPage() {
         </p>
       </div>
 
-      <div className="mx-auto mt-10 max-w-2xl rounded-2xl border border-[var(--wine)]/10 bg-white p-6 sm:p-8">
+      <div className="mt-10">
+        <FounderCard />
+      </div>
+
+      <div className="mx-auto mt-6 max-w-2xl rounded-2xl border border-[var(--wine)]/10 bg-white p-6 sm:p-8">
         <p className="font-display text-lg italic leading-relaxed text-[var(--ink)]">
           "Tout est parti d'une énième commande sur Uber Eats. En me mettant à la place du
           restaurateur qui me livrait, j'ai fait un petit calcul : avec la commission prélevée,

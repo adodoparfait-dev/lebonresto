@@ -2,6 +2,7 @@ import { Megaphone, Smartphone, Store, UtensilsCrossed } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
+import TabletOrderMockup from "../components/TabletOrderMockup";
 
 export default function HowItWorksPage() {
   const [tab, setTab] = useState<"clients" | "restaurateurs">("clients");
@@ -77,6 +78,15 @@ export default function HowItWorksPage() {
             title="Fidélisez vos clients"
             description="Emailing et promotions pour faire revenir votre clientèle, à vous de la garder."
           />
+        </div>
+      )}
+
+      {tab === "restaurateurs" && (
+        <div className="mt-10">
+          <TabletOrderMockup />
+          <p className="mt-4 text-center text-sm text-[var(--ink-soft)]">
+            Chaque commande arrive directement sur votre téléphone ou votre tablette, prête à être acceptée.
+          </p>
         </div>
       )}
 

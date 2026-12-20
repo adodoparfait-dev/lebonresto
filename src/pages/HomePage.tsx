@@ -16,9 +16,9 @@ export default function HomePage() {
         <img
           src="/hero-scallop.jpg"
           alt=""
-          className="absolute inset-0 h-full w-full object-cover"
+          className="absolute inset-0 h-full w-full scale-105 object-cover blur-[2px] sm:blur-none"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/55 to-black/20" />
+        <div className="absolute inset-0 bg-black/60 sm:bg-gradient-to-r sm:from-black/80 sm:via-black/55 sm:to-black/20" />
         <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-32">
           <div className="max-w-xl">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[var(--cream)] backdrop-blur">

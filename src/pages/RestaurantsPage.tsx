@@ -2,7 +2,7 @@ import { Clock, MapPin, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import RestaurantPhoto from "../components/RestaurantPhoto";
-import { CUISINES, QUARTIERS, effectivePickupMinutes } from "../data/restaurants";
+import { CUISINES, DIETARY_TAGS, QUARTIERS, effectivePickupMinutes } from "../data/restaurants";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import { useRestaurants } from "../lib/useRestaurants";
 
@@ -12,6 +12,11 @@ export default function RestaurantsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const quartier = searchParams.get("quartier");
   const [cuisine, setCuisine] = useState<string | null>(null);
+  const [dietary, setDietary] = useState<string[]>([]);
+
+  function toggleDietary(tag: string) {
+    setDietary((prev) => (prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]));
+  }
 
   useDocumentMeta(
     quartier ? `Restaurants à ${quartier} — LeBonResto` : "Restaurants à Lyon — LeBonResto",
@@ -27,12 +32,13 @@ export default function RestaurantsPage() {
     return (restaurants ?? []).filter((r) => {
       if (quartier && r.quartier !== quartier) return false;
       if (cuisine && r.cuisine !== cuisine) return false;
+      if (dietary.length > 0 && !dietary.every((tag) => r.dietary.includes(tag))) return false;
       if (q && !r.name.toLowerCase().includes(q) && !r.cuisine.toLowerCase().includes(q)) {
         return false;
       }
       return true;
     });
-  }, [restaurants, query, quartier, cuisine]);
+  }, [restaurants, query, quartier, cuisine, dietary]);
 
   if (error) {
     return (
@@ -75,6 +81,17 @@ export default function RestaurantsPage() {
           <FilterChip key={c} label={c} active={cuisine === c} onClick={() => setCuisine(c)} subtle />
         ))}
       </div>
+      <div className="mt-2 flex flex-wrap gap-2">
+        {DIETARY_TAGS.map((tag) => (
+          <FilterChip
+            key={tag}
+            label={tag}
+            active={dietary.includes(tag)}
+            onClick={() => toggleDietary(tag)}
+            subtle
+          />
+        ))}
+      </div>
 
       {restaurants === null ? (
         <p className="mt-16 text-center text-[var(--ink-soft)]">Chargement des restaurants...</p>
@@ -107,6 +124,18 @@ export default function RestaurantsPage() {
                     </span>
                   )}
                 </div>
+                {r.dietary.length > 0 && (
+                  <div className="mt-2 flex flex-wrap gap-1.5">
+                    {r.dietary.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-[var(--wine)]/15 px-2 py-0.5 text-[11px] text-[var(--ink-soft)]"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
               </div>
             </Link>
           ))}

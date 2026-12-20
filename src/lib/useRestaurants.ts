@@ -29,6 +29,7 @@ export function useRestaurants() {
         color: r.color,
         pickupMinutes: r.pickup_minutes,
         rushMode: r.rush_mode,
+        dietary: r.dietary ?? [],
         menu: menuRows!
           .filter((m) => m.restaurant_id === r.id)
           .map((m) => ({

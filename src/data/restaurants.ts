@@ -16,6 +16,7 @@ export interface Restaurant {
   color: string; // accent hex for the restaurant's card/header
   pickupMinutes: number;
   rushMode: boolean;
+  dietary: string[];
   menu: MenuItem[];
 }
 
@@ -38,3 +39,5 @@ export const CUISINES = [
   "Végétarien",
   "Pâtisserie",
 ] as const;
+
+export const DIETARY_TAGS = ["Halal", "Végétarien", "Vegan", "Sans gluten"] as const;

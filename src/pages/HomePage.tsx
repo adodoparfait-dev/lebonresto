@@ -28,11 +28,11 @@ export default function HomePage() {
     <div>
       {/* Hero */}
       <section className="border-b border-[var(--wine)]/10">
-        <div className="relative h-64 overflow-hidden sm:h-[28rem] lg:h-[34rem]">
+        <div className="relative h-64 overflow-hidden sm:h-[28rem] lg:h-[42rem]">
           <img
             src="/hero-scallop.jpg"
             alt=""
-            className="absolute inset-0 h-full w-full object-cover object-[center_18%]"
+            className="absolute inset-0 h-full w-full object-cover object-[center_70%]"
           />
           <form
             onSubmit={handleSearch}

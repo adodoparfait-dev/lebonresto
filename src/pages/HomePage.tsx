@@ -30,7 +30,7 @@ export default function HomePage() {
           />
           <form
             onSubmit={handleSearch}
-            className="absolute inset-x-4 top-4 mx-auto flex max-w-md items-center gap-2 rounded-full bg-white px-4 py-2.5 shadow-md sm:inset-x-auto sm:left-1/2 sm:w-full sm:-translate-x-1/2"
+            className="absolute left-1/2 top-2 w-10/12 max-w-xs -translate-x-1/2 flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-md sm:top-3 sm:max-w-sm"
           >
             <Search size={16} className="shrink-0 text-[var(--ink-soft)]" />
             <input

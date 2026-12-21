@@ -46,9 +46,9 @@ export default function HomePage() {
       </section>
 
       {/* Pourquoi commander ici */}
-      <section className="border-y border-[var(--wine)]/10 bg-[var(--cream-soft)] py-16">
+      <section className="bg-[var(--wine-dark)] py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid gap-8 sm:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-3">
             <Feature
               icon={<MapPin size={22} />}
               title="Vrais restos lyonnais"
@@ -96,12 +96,12 @@ function Feature({
   description: string;
 }) {
   return (
-    <div className="text-center">
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--wine)]/10 text-[var(--wine)]">
+    <div className="rounded-2xl border border-[var(--olive)]/40 p-6 text-center">
+      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--olive)]/15 text-[var(--olive)]">
         {icon}
       </div>
-      <h3 className="mt-3 font-semibold text-[var(--ink)]">{title}</h3>
-      <p className="mt-1 text-sm text-[var(--ink-soft)]">{description}</p>
+      <h3 className="mt-4 font-display text-lg font-bold text-[var(--olive)]">{title}</h3>
+      <p className="mt-2 text-sm text-[var(--cream)]/80">{description}</p>
     </div>
   );
 }

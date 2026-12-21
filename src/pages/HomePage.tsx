@@ -19,12 +19,6 @@ export default function HomePage() {
             alt=""
             className="absolute inset-0 h-full w-full object-cover object-[center_30%]"
           />
-          <Link
-            to="/restaurants"
-            className="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-[var(--olive)] px-4 py-2 text-xs font-semibold text-white transition hover:brightness-110"
-          >
-            Découvrir les restaurants
-          </Link>
         </div>
         <div className="mx-auto max-w-6xl px-4 py-10 text-center sm:px-6 sm:py-14">
           <h1 className="font-display text-4xl font-black leading-tight text-[var(--ink)] sm:text-5xl">
@@ -35,6 +29,12 @@ export default function HomePage() {
             Click &amp; collect à prix fixe, zéro commission pour les restaurants.
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <Link
+              to="/restaurants"
+              className="rounded-full bg-[var(--olive)] px-6 py-3 text-sm font-semibold text-white transition hover:brightness-110"
+            >
+              Découvrir les restaurants
+            </Link>
             <Link
               to="/rejoindre"
               className="flex items-center gap-1 rounded-full border border-[var(--wine)]/30 px-6 py-3 text-sm font-semibold text-[var(--wine)] transition hover:bg-[var(--wine)]/5"

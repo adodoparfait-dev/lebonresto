@@ -13,11 +13,11 @@ export default function HomePage() {
     <div>
       {/* Hero */}
       <section className="border-b border-[var(--wine)]/10">
-        <div className="relative h-64 overflow-hidden sm:h-96">
+        <div className="relative h-64 overflow-hidden sm:h-[28rem] lg:h-[34rem]">
           <img
             src="/hero-scallop.jpg"
             alt=""
-            className="absolute inset-0 h-full w-full object-cover object-[center_20%]"
+            className="absolute inset-0 h-full w-full object-cover object-[center_30%]"
           />
           <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-[var(--olive)] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
             <UtensilsCrossed size={13} /> Fait à Lyon

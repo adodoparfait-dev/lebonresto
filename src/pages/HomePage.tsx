@@ -51,7 +51,7 @@ export default function HomePage() {
             </Link>
             <Link
               to="/rejoindre"
-              className="flex items-center gap-1 rounded-full border border-[var(--wine)]/30 px-6 py-3 text-sm font-semibold text-[var(--wine)] transition hover:bg-[var(--wine)]/5"
+              className="flex items-center gap-1 rounded-full bg-[var(--wine)]/10 px-6 py-3 text-sm font-semibold text-[var(--wine)] transition hover:bg-[var(--wine)]/15"
             >
               Je suis restaurateur <ChevronRight size={16} />
             </Link>

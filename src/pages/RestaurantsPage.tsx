@@ -98,7 +98,7 @@ export default function RestaurantsPage() {
         <p className="mt-16 text-center text-[var(--ink-soft)]">Chargement des restaurants...</p>
       ) : filtered.length === 0 ? (
         <p className="mt-16 text-center text-[var(--ink-soft)]">
-          Aucun restaurant ne correspond à ta recherche.
+          Aucun restaurant ne correspond à votre recherche.
         </p>
       ) : (
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

@@ -125,7 +125,7 @@ export default function RestaurantDetailPage() {
           Paiement ouvert dans un nouvel onglet
         </h1>
         <p className="mt-2 text-[var(--ink-soft)]">
-          Une fois le paiement test confirmé, {restaurant.name} recevrait ta commande de{" "}
+          Une fois le paiement test confirmé, {restaurant.name} recevrait votre commande de{" "}
           {total.toFixed(2)}&nbsp;€ et la préparerait pour un retrait dans ~{effectivePickupMinutes(restaurant)} minutes.
         </p>
         <Link
@@ -221,7 +221,7 @@ export default function RestaurantDetailPage() {
             </h2>
             {itemCount === 0 ? (
               <p className="mt-3 text-sm text-[var(--ink-soft)]">
-                Ajoute des plats depuis le menu pour commencer ta commande en click &amp; collect.
+                Ajoutez des plats depuis le menu pour commencer votre commande en click &amp; collect.
               </p>
             ) : (
               <>

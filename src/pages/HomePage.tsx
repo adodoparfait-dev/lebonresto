@@ -1,13 +1,22 @@
-import { ChevronRight, Clock, MapPin, Smartphone } from "lucide-react";
-import type { ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { ChevronRight, Clock, MapPin, Search, Smartphone } from "lucide-react";
+import type { FormEvent, ReactNode } from "react";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 
 export default function HomePage() {
+  const navigate = useNavigate();
+  const [search, setSearch] = useState("");
+
   useDocumentMeta(
     "LeBonResto — Commande locale à Lyon",
     "Click & collect sans commission pour les restaurants lyonnais : prix fixe mensuel, zéro intermédiaire sur vos ventes, vos clients restent les vôtres.",
   );
+
+  function handleSearch(e: FormEvent) {
+    e.preventDefault();
+    navigate(search.trim() ? `/restaurants?q=${encodeURIComponent(search.trim())}` : "/restaurants");
+  }
 
   return (
     <div>
@@ -19,16 +28,21 @@ export default function HomePage() {
             alt=""
             className="absolute inset-0 h-full w-full object-cover object-[center_30%]"
           />
+          <form
+            onSubmit={handleSearch}
+            className="absolute inset-x-4 top-4 mx-auto flex max-w-md items-center gap-2 rounded-full bg-white px-4 py-2.5 shadow-md sm:inset-x-auto sm:left-1/2 sm:w-full sm:-translate-x-1/2"
+          >
+            <Search size={16} className="shrink-0 text-[var(--ink-soft)]" />
+            <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Chercher un restaurant ou un plat..."
+              className="w-full bg-transparent text-sm text-[var(--ink)] outline-none placeholder:text-[var(--ink-soft)]"
+            />
+          </form>
         </div>
-        <div className="mx-auto max-w-6xl px-4 py-10 text-center sm:px-6 sm:py-14">
-          <h1 className="font-display text-4xl font-black leading-tight text-[var(--ink)] sm:text-5xl">
-            La commande locale qui profite à Lyon,
-            <span className="text-[var(--wine)]"> pas aux plateformes.</span>
-          </h1>
-          <p className="mx-auto mt-5 max-w-lg text-lg text-[var(--ink-soft)]">
-            Click &amp; collect à prix fixe, zéro commission pour les restaurants.
-          </p>
-          <div className="mt-8 flex flex-wrap justify-center gap-3">
+        <div className="mx-auto max-w-6xl px-4 pt-8 text-center sm:px-6">
+          <div className="flex flex-wrap justify-center gap-3">
             <Link
               to="/restaurants"
               className="rounded-full bg-[var(--olive)] px-6 py-3 text-sm font-semibold text-white transition hover:brightness-110"
@@ -42,6 +56,15 @@ export default function HomePage() {
               Je suis restaurateur <ChevronRight size={16} />
             </Link>
           </div>
+        </div>
+        <div className="mx-auto max-w-6xl px-4 py-10 text-center sm:px-6 sm:py-14">
+          <h1 className="font-display text-4xl font-black leading-tight text-[var(--ink)] sm:text-5xl">
+            La commande locale qui profite à Lyon,
+            <span className="text-[var(--wine)]"> pas aux plateformes.</span>
+          </h1>
+          <p className="mx-auto mt-5 max-w-lg text-lg text-[var(--ink-soft)]">
+            Click &amp; collect à prix fixe, zéro commission pour les restaurants.
+          </p>
         </div>
       </section>
 

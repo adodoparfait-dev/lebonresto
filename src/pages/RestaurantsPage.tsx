@@ -8,8 +8,8 @@ import { useRestaurants } from "../lib/useRestaurants";
 
 export default function RestaurantsPage() {
   const { restaurants, error } = useRestaurants();
-  const [query, setQuery] = useState("");
   const [searchParams, setSearchParams] = useSearchParams();
+  const [query, setQuery] = useState(() => searchParams.get("q") ?? "");
   const quartier = searchParams.get("quartier");
   const [cuisine, setCuisine] = useState<string | null>(null);
   const [dietary, setDietary] = useState<string[]>([]);

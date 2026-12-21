@@ -1,5 +1,5 @@
 import { ArrowLeft, Check, Clock, Minus, Plus, ShoppingBag } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import RestaurantPhoto from "../components/RestaurantPhoto";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
@@ -24,7 +24,32 @@ export default function RestaurantDetailPage() {
     restaurant
       ? `${restaurant.pitch} Click & collect, retrait en ~${effectivePickupMinutes(restaurant)} min, ${restaurant.address}.`
       : undefined,
+    restaurant ? `https://lebonresto.fr/menu-photos/${restaurant.id}.jpg` : undefined,
   );
+
+  useEffect(() => {
+    if (!restaurant) return;
+    const script = document.createElement("script");
+    script.type = "application/ld+json";
+    script.text = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      name: restaurant.name,
+      servesCuisine: restaurant.cuisine,
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: restaurant.address,
+        addressLocality: "Lyon",
+        addressCountry: "FR",
+      },
+      image: `https://lebonresto.fr/menu-photos/${restaurant.id}.jpg`,
+      url: `https://lebonresto.fr/restaurant/${restaurant.id}`,
+    });
+    document.head.appendChild(script);
+    return () => {
+      document.head.removeChild(script);
+    };
+  }, [restaurant]);
 
   const categories = useMemo(() => {
     if (!restaurant) return [];

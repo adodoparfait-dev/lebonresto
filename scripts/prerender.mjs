@@ -68,6 +68,8 @@ async function main() {
     "/comment",
     "/rejoindre",
     "/mentions",
+    "/cgv",
+    "/faq",
     ...restaurants.map((r) => `/restaurant/${r.id}`),
   ];
 
@@ -82,6 +84,20 @@ async function main() {
     await browser.close();
     server.close();
   }
+
+  const today = new Date().toISOString().slice(0, 10);
+  const sitemap = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...routes.map(
+      (route) =>
+        `  <url><loc>https://lebonresto.fr${route}</loc><lastmod>${today}</lastmod></url>`,
+    ),
+    "</urlset>",
+  ].join("\n");
+  await writeFile(join(distDir, "sitemap.xml"), sitemap);
+  console.log(`  ✓ sitemap.xml (${routes.length} urls)`);
+
   console.log("Prerendering done.");
 }
 

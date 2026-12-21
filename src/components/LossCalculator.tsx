@@ -15,14 +15,14 @@ export default function LossCalculator() {
   const hasInput = ordersNum > 0 && basketNum > 0;
 
   return (
-    <div className="rounded-2xl bg-[var(--wine)] p-6 text-[var(--cream)] sm:p-8">
+    <div className="rounded-2xl bg-[var(--olive)] p-6 text-[var(--cream)] sm:p-8">
       <div className="flex items-center gap-2">
         <Calculator size={18} />
         <h2 className="font-display text-xl font-semibold">Voici combien vous perdez chaque mois</h2>
       </div>
       <p className="mt-2 text-sm text-[var(--cream)]/80">
         Avec une commission moyenne d'environ {COMMISSION_PERCENT}% sur les{" "}
-        <span className="font-semibold text-[var(--olive)]">plateformes de livraison classiques</span>.
+        <span className="font-semibold text-[var(--gold)]">plateformes de livraison classiques</span>.
       </p>
 
       <div className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -37,7 +37,7 @@ export default function LossCalculator() {
             value={orders}
             onChange={(e) => setOrders(e.target.value)}
             placeholder="0"
-            className="mt-1 w-full rounded-lg border border-[var(--cream)]/20 bg-[var(--wine-dark)] px-3 py-2.5 text-sm text-[var(--cream)] outline-none placeholder:text-[var(--cream)]/40 focus:border-[var(--cream)]/50"
+            className="mt-1 w-full rounded-lg border border-[var(--cream)]/20 bg-[var(--olive-dark)] px-3 py-2.5 text-sm text-[var(--cream)] outline-none placeholder:text-[var(--cream)]/40 focus:border-[var(--cream)]/50"
           />
         </label>
         <label className="block">
@@ -51,12 +51,12 @@ export default function LossCalculator() {
             value={basket}
             onChange={(e) => setBasket(e.target.value)}
             placeholder="0"
-            className="mt-1 w-full rounded-lg border border-[var(--cream)]/20 bg-[var(--wine-dark)] px-3 py-2.5 text-sm text-[var(--cream)] outline-none placeholder:text-[var(--cream)]/40 focus:border-[var(--cream)]/50"
+            className="mt-1 w-full rounded-lg border border-[var(--cream)]/20 bg-[var(--olive-dark)] px-3 py-2.5 text-sm text-[var(--cream)] outline-none placeholder:text-[var(--cream)]/40 focus:border-[var(--cream)]/50"
           />
         </label>
       </div>
 
-      <div className="mt-6 rounded-xl bg-[var(--wine-dark)] p-5">
+      <div className="mt-6 rounded-xl bg-[var(--olive-dark)] p-5">
         {hasInput ? (
           <>
             <p className="text-sm text-[var(--cream)]/80">Perte estimée en commissions</p>

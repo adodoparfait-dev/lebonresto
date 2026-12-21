@@ -65,7 +65,7 @@ export default function App() {
             ))}
             <Link
               to="/rejoindre"
-              className="rounded-full bg-[var(--wine)] px-4 py-2 text-sm font-semibold text-[var(--cream)] transition hover:bg-[var(--wine-dark)]"
+              className="rounded-lg bg-[var(--wine)] px-4 py-2 text-sm font-semibold text-[var(--cream)] transition hover:bg-[var(--wine-dark)]"
             >
               Rejoindre comme restaurateur
             </Link>

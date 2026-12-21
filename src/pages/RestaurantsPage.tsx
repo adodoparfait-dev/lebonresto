@@ -64,7 +64,7 @@ export default function RestaurantsPage() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Chercher un restaurant ou une cuisine..."
-            className="w-full rounded-full border border-[var(--wine)]/15 bg-white py-2.5 pl-9 pr-4 text-sm outline-none focus:border-[var(--wine)]/40"
+            className="w-full rounded-lg border border-[var(--wine)]/15 bg-white py-2.5 pl-9 pr-4 text-sm outline-none focus:border-[var(--wine)]/40"
           />
         </div>
       </div>
@@ -106,7 +106,7 @@ export default function RestaurantsPage() {
             <Link
               key={r.id}
               to={`/restaurant/${r.id}`}
-              className="group overflow-hidden rounded-2xl border border-[var(--wine)]/10 bg-white text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+              className="group overflow-hidden rounded-xl border border-[var(--wine)]/10 bg-white text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             >
               <RestaurantPhoto restaurant={r} className="h-28 w-full text-3xl" />
               <div className="p-4">
@@ -120,7 +120,7 @@ export default function RestaurantsPage() {
                     <Clock size={12} /> ~{effectivePickupMinutes(r)} min
                   </span>
                   {r.rushMode && (
-                    <span className="rounded-full bg-[var(--gold)]/15 px-2 py-0.5 font-medium text-[var(--wine)]">
+                    <span className="rounded-lg bg-[var(--gold)]/15 px-2 py-0.5 font-medium text-[var(--wine)]">
                       Forte affluence
                     </span>
                   )}
@@ -130,7 +130,7 @@ export default function RestaurantsPage() {
                     {r.dietary.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-[var(--olive)]/30 bg-[var(--olive)]/10 px-2 py-0.5 text-[11px] font-medium text-[var(--olive)]"
+                        className="rounded-lg border border-[var(--olive)]/30 bg-[var(--olive)]/10 px-2 py-0.5 text-[11px] font-medium text-[var(--olive)]"
                       >
                         {tag}
                       </span>
@@ -166,7 +166,7 @@ function FilterChip({
   return (
     <button
       onClick={onClick}
-      className={`rounded-full border px-3 py-1.5 text-xs font-medium transition ${
+      className={`rounded-lg border px-3 py-1.5 text-xs font-medium transition ${
         active
           ? activeClass
           : subtle

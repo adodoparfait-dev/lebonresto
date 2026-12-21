@@ -65,7 +65,7 @@ export default function AdminRushPage() {
             <button
               disabled={busyId === r.id}
               onClick={() => toggle(r.id, !r.rushMode)}
-              className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold ${
+              className={`shrink-0 rounded-lg px-4 py-2 text-xs font-semibold ${
                 r.rushMode
                   ? "bg-[var(--wine)] text-[var(--cream)]"
                   : "border border-[var(--wine)]/20 text-[var(--wine)]"

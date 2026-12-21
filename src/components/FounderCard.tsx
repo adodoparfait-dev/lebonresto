@@ -1,6 +1,6 @@
 export default function FounderCard() {
   return (
-    <div className="mx-auto w-48 overflow-hidden rounded-2xl border border-[var(--wine)]/10 bg-white shadow-sm sm:w-56">
+    <div className="mx-auto w-48 overflow-hidden rounded-xl border border-[var(--wine)]/10 bg-white shadow-sm sm:w-56">
       <img
         src="/team/parfait-v3.jpg"
         alt="Parfait, fondateur de LeBonResto"

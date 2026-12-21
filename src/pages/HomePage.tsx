@@ -32,11 +32,11 @@ export default function HomePage() {
           <img
             src="/hero-scallop.jpg"
             alt=""
-            className="absolute inset-0 h-full w-full object-cover object-[center_30%]"
+            className="absolute inset-0 h-full w-full object-cover object-[center_18%]"
           />
           <form
             onSubmit={handleSearch}
-            className="absolute left-1/2 top-2 flex w-11/12 max-w-sm -translate-x-1/2 items-center gap-2 rounded-full bg-white px-4 py-2 shadow-md sm:top-3 sm:max-w-md"
+            className="absolute left-1/2 top-1 flex w-11/12 max-w-sm -translate-x-1/2 items-center gap-2 rounded-lg bg-white px-4 py-2 shadow-md sm:top-2 sm:max-w-md"
           >
             <Search size={16} className="shrink-0 text-[var(--ink-soft)]" />
             <input
@@ -64,13 +64,13 @@ export default function HomePage() {
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               to="/restaurants"
-              className="rounded-full bg-[var(--olive)] px-6 py-3 text-sm font-semibold text-white transition hover:brightness-110"
+              className="rounded-lg bg-[var(--olive)] px-6 py-3 text-sm font-semibold text-white transition hover:brightness-110"
             >
               Découvrir les restaurants
             </Link>
             <Link
               to="/rejoindre"
-              className="flex items-center gap-1 rounded-full bg-[var(--wine)]/10 px-6 py-3 text-sm font-semibold text-[var(--wine)] transition hover:bg-[var(--wine)]/15"
+              className="flex items-center gap-1 rounded-lg bg-[var(--wine)]/10 px-6 py-3 text-sm font-semibold text-[var(--wine)] transition hover:bg-[var(--wine)]/15"
             >
               Je suis restaurateur <ChevronRight size={16} />
             </Link>
@@ -119,7 +119,7 @@ export default function HomePage() {
         </p>
         <Link
           to="/rejoindre"
-          className="mt-6 inline-block rounded-full bg-[var(--wine)] px-6 py-3 text-sm font-semibold text-[var(--cream)] transition hover:bg-[var(--wine-dark)]"
+          className="mt-6 inline-block rounded-lg bg-[var(--wine)] px-6 py-3 text-sm font-semibold text-[var(--cream)] transition hover:bg-[var(--wine-dark)]"
         >
           Voir les formules
         </Link>
@@ -138,7 +138,7 @@ function Feature({
   description: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[var(--olive)]/40 p-6 text-center">
+    <div className="rounded-xl border border-[var(--olive)]/40 p-6 text-center">
       <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--olive)]/15 text-[var(--olive)]">
         {icon}
       </div>

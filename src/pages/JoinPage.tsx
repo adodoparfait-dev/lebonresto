@@ -79,14 +79,14 @@ export default function JoinPage() {
         {FORMULAS.map((f) => (
           <div
             key={f.name}
-            className={`rounded-2xl border p-6 ${
+            className={`rounded-xl border p-6 ${
               f.highlight
                 ? "border-[var(--wine)] bg-[var(--wine)] text-[var(--cream)] shadow-md"
                 : "border-[var(--wine)]/10 bg-white text-[var(--ink)]"
             }`}
           >
             {f.highlight && (
-              <span className="rounded-full bg-[var(--cream)]/20 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide">
+              <span className="rounded-lg bg-[var(--cream)]/20 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide">
                 Le plus choisi
               </span>
             )}
@@ -133,7 +133,7 @@ export default function JoinPage() {
         </p>
 
         {submitted ? (
-          <div className="mt-6 rounded-2xl border border-[var(--wine)]/10 bg-white p-6 text-center">
+          <div className="mt-6 rounded-xl border border-[var(--wine)]/10 bg-white p-6 text-center">
             <Check className="mx-auto text-[var(--wine)]" size={28} />
             <p className="mt-2 font-semibold text-[var(--ink)]">Merci !</p>
             <p className="mt-1 text-sm text-[var(--ink-soft)]">
@@ -141,7 +141,7 @@ export default function JoinPage() {
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-6 space-y-3 rounded-2xl border border-[var(--wine)]/10 bg-white p-6">
+          <form onSubmit={handleSubmit} className="mt-6 space-y-3 rounded-xl border border-[var(--wine)]/10 bg-white p-6">
             <input
               required
               name="restaurant"
@@ -185,7 +185,7 @@ export default function JoinPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full rounded-full bg-[var(--wine)] py-2.5 text-sm font-semibold text-[var(--cream)] hover:bg-[var(--wine-dark)] disabled:cursor-not-allowed disabled:opacity-60"
+              className="w-full rounded-lg bg-[var(--wine)] py-2.5 text-sm font-semibold text-[var(--cream)] hover:bg-[var(--wine-dark)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? "Envoi..." : "Être recontacté"}
             </button>

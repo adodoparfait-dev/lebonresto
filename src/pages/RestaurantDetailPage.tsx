@@ -105,7 +105,7 @@ export default function RestaurantDetailPage() {
         </p>
         <Link
           to="/restaurants"
-          className="mt-6 rounded-full bg-[var(--wine)] px-6 py-3 text-sm font-semibold text-[var(--cream)]"
+          className="mt-6 rounded-lg bg-[var(--wine)] px-6 py-3 text-sm font-semibold text-[var(--cream)]"
         >
           Voir d'autres restaurants
         </Link>
@@ -131,11 +131,11 @@ export default function RestaurantDetailPage() {
             <p className="mt-2 text-sm text-[var(--ink-soft)]">{restaurant.address}</p>
           </div>
           <div className="flex flex-col items-end gap-1.5">
-            <span className="flex items-center gap-1.5 rounded-full bg-[var(--olive)]/10 px-3 py-1.5 text-sm font-medium text-[var(--olive)]">
+            <span className="flex items-center gap-1.5 rounded-lg bg-[var(--olive)]/10 px-3 py-1.5 text-sm font-medium text-[var(--olive)]">
               <Clock size={14} /> Retrait en ~{effectivePickupMinutes(restaurant)} min
             </span>
             {restaurant.rushMode && (
-              <span className="rounded-full bg-[var(--gold)]/15 px-3 py-1 text-xs font-medium text-[var(--wine)]">
+              <span className="rounded-lg bg-[var(--gold)]/15 px-3 py-1 text-xs font-medium text-[var(--wine)]">
                 Forte affluence en ce moment
               </span>
             )}
@@ -147,7 +147,7 @@ export default function RestaurantDetailPage() {
             {categories.map((category) => (
               <div key={category}>
                 <h2 className="font-display text-lg font-semibold text-[var(--ink)]">{category}</h2>
-                <div className="mt-3 divide-y divide-[var(--wine)]/10 rounded-2xl border border-[var(--wine)]/10 bg-white">
+                <div className="mt-3 divide-y divide-[var(--wine)]/10 rounded-xl border border-[var(--wine)]/10 bg-white">
                   {restaurant.menu
                     .filter((item) => item.category === category)
                     .map((item) => (
@@ -178,7 +178,7 @@ export default function RestaurantDetailPage() {
                         ) : (
                           <button
                             onClick={() => addItem(item.id)}
-                            className="shrink-0 rounded-full border border-[var(--wine)]/20 px-3 py-1.5 text-xs font-semibold text-[var(--wine)] hover:bg-[var(--wine)]/5"
+                            className="shrink-0 rounded-lg border border-[var(--wine)]/20 px-3 py-1.5 text-xs font-semibold text-[var(--wine)] hover:bg-[var(--wine)]/5"
                           >
                             Ajouter
                           </button>
@@ -190,7 +190,7 @@ export default function RestaurantDetailPage() {
             ))}
           </div>
 
-          <aside className="h-fit rounded-2xl border border-[var(--wine)]/10 bg-white p-5 lg:sticky lg:top-24">
+          <aside className="h-fit rounded-xl border border-[var(--wine)]/10 bg-white p-5 lg:sticky lg:top-24">
             <h2 className="flex items-center gap-2 font-display text-lg font-semibold text-[var(--ink)]">
               <ShoppingBag size={18} /> Votre commande
             </h2>
@@ -244,7 +244,7 @@ export default function RestaurantDetailPage() {
 
                 <button
                   onClick={handleOrder}
-                  className="mt-4 w-full rounded-full bg-[var(--wine)] py-2.5 text-center text-sm font-semibold text-[var(--cream)] hover:bg-[var(--wine-dark)]"
+                  className="mt-4 w-full rounded-lg bg-[var(--wine)] py-2.5 text-center text-sm font-semibold text-[var(--cream)] hover:bg-[var(--wine-dark)]"
                 >
                   Commander — retrait sur place
                 </button>

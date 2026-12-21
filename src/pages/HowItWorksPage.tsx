@@ -18,10 +18,10 @@ export default function HowItWorksPage() {
         Comment ça marche
       </h1>
 
-      <div className="mx-auto mt-6 flex w-fit rounded-full border border-[var(--wine)]/15 bg-white p-1">
+      <div className="mx-auto mt-6 flex w-fit rounded-lg border border-[var(--wine)]/15 bg-white p-1">
         <button
           onClick={() => setTab("clients")}
-          className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
+          className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition ${
             tab === "clients" ? "bg-[var(--wine)] text-[var(--cream)]" : "text-[var(--ink-soft)]"
           }`}
         >
@@ -29,7 +29,7 @@ export default function HowItWorksPage() {
         </button>
         <button
           onClick={() => setTab("restaurateurs")}
-          className={`rounded-full px-4 py-1.5 text-sm font-semibold transition ${
+          className={`rounded-lg px-4 py-1.5 text-sm font-semibold transition ${
             tab === "restaurateurs" ? "bg-[var(--wine)] text-[var(--cream)]" : "text-[var(--ink-soft)]"
           }`}
         >
@@ -93,7 +93,7 @@ export default function HowItWorksPage() {
       <div className="mt-14 text-center">
         <Link
           to={tab === "clients" ? "/restaurants" : "/rejoindre"}
-          className="inline-block rounded-full bg-[var(--wine)] px-6 py-3 text-sm font-semibold text-[var(--cream)] hover:bg-[var(--wine-dark)]"
+          className="inline-block rounded-lg bg-[var(--wine)] px-6 py-3 text-sm font-semibold text-[var(--cream)] hover:bg-[var(--wine-dark)]"
         >
           {tab === "clients" ? "Voir les restaurants" : "Voir les formules restaurateurs"}
         </Link>
@@ -114,7 +114,7 @@ function Step({
   description: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[var(--wine)]/10 bg-white p-5">
+    <div className="rounded-xl border border-[var(--wine)]/10 bg-white p-5">
       <div className="flex items-center gap-2">
         <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--wine)]/10 text-[var(--wine)]">
           {icon}

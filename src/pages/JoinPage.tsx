@@ -1,5 +1,5 @@
 import { Check, Mail, Phone, TriangleAlert } from "lucide-react";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 import LossCalculator from "../components/LossCalculator";
 import FounderCard from "../components/FounderCard";
@@ -37,6 +37,14 @@ export default function JoinPage() {
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [selectedFormula, setSelectedFormula] = useState<string | null>(null);
+  const formRef = useRef<HTMLFormElement>(null);
+
+  function chooseFormula(name: string) {
+    setSelectedFormula(name);
+    formRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    formRef.current?.querySelector<HTMLInputElement>('input[name="restaurant"]')?.focus();
+  }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -77,13 +85,15 @@ export default function JoinPage() {
 
       <div className="mt-10 grid gap-5 sm:grid-cols-3">
         {FORMULAS.map((f) => (
-          <div
+          <button
             key={f.name}
-            className={`rounded-xl border p-6 ${
+            type="button"
+            onClick={() => chooseFormula(f.name)}
+            className={`rounded-xl border p-6 text-left transition hover:-translate-y-0.5 hover:shadow-md ${
               f.highlight
                 ? "border-[var(--wine)] bg-[var(--wine)] text-[var(--cream)] shadow-md"
                 : "border-[var(--wine)]/10 bg-white text-[var(--ink)]"
-            }`}
+            } ${selectedFormula === f.name ? "ring-2 ring-[var(--gold)] ring-offset-2" : ""}`}
           >
             {f.highlight && (
               <span className="rounded-lg bg-[var(--cream)]/20 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide">
@@ -106,9 +116,14 @@ export default function JoinPage() {
                 </li>
               ))}
             </ul>
-          </div>
+          </button>
         ))}
       </div>
+      {selectedFormula && (
+        <p className="mt-4 text-center text-sm text-[var(--ink-soft)]">
+          Formule sélectionnée : <span className="font-semibold text-[var(--wine)]">{selectedFormula}</span>
+        </p>
+      )}
 
       <div className="mx-auto mt-10 max-w-2xl">
         <LossCalculator />
@@ -141,7 +156,12 @@ export default function JoinPage() {
             </p>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="mt-6 space-y-3 rounded-xl border border-[var(--wine)]/10 bg-white p-6">
+          <form
+            ref={formRef}
+            onSubmit={handleSubmit}
+            className="mt-6 space-y-3 rounded-xl border border-[var(--wine)]/10 bg-white p-6"
+          >
+            {selectedFormula && <input type="hidden" name="formule" value={selectedFormula} />}
             <input
               required
               name="restaurant"
@@ -171,7 +191,9 @@ export default function JoinPage() {
               </div>
             </div>
             <textarea
+              key={selectedFormula ?? "default"}
               name="message"
+              defaultValue={selectedFormula ? `Je suis intéressé par la formule ${selectedFormula}.` : ""}
               placeholder="Quelques mots sur votre restaurant (optionnel)"
               rows={3}
               className="w-full resize-none rounded-lg border border-[var(--wine)]/15 px-3 py-2.5 text-sm outline-none focus:border-[var(--wine)]/40"

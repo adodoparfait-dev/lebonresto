@@ -37,7 +37,7 @@ export default function LossCalculator() {
             value={orders}
             onChange={(e) => setOrders(e.target.value)}
             placeholder="0"
-            className="mt-1 w-full rounded-lg border border-[var(--cream)]/20 bg-[var(--olive-dark)] px-3 py-2.5 text-sm text-[var(--cream)] outline-none placeholder:text-[var(--cream)]/40 focus:border-[var(--cream)]/50"
+            className="mt-1 w-full rounded-lg border border-[var(--cream)]/20 bg-[var(--wine-dark)] px-3 py-2.5 text-sm text-[var(--cream)] outline-none placeholder:text-[var(--cream)]/40 focus:border-[var(--cream)]/50"
           />
         </label>
         <label className="block">
@@ -51,12 +51,12 @@ export default function LossCalculator() {
             value={basket}
             onChange={(e) => setBasket(e.target.value)}
             placeholder="0"
-            className="mt-1 w-full rounded-lg border border-[var(--cream)]/20 bg-[var(--olive-dark)] px-3 py-2.5 text-sm text-[var(--cream)] outline-none placeholder:text-[var(--cream)]/40 focus:border-[var(--cream)]/50"
+            className="mt-1 w-full rounded-lg border border-[var(--cream)]/20 bg-[var(--wine-dark)] px-3 py-2.5 text-sm text-[var(--cream)] outline-none placeholder:text-[var(--cream)]/40 focus:border-[var(--cream)]/50"
           />
         </label>
       </div>
 
-      <div className="mt-6 rounded-xl bg-[var(--olive-dark)] p-5">
+      <div className="mt-6 rounded-xl bg-[var(--wine-dark)] p-5">
         {hasInput ? (
           <>
             <p className="text-sm text-[var(--cream)]/80">Perte estimée en commissions</p>

@@ -78,7 +78,7 @@ export default function HomePage() {
         </div>
         <div className="mx-auto max-w-6xl px-4 py-10 text-center sm:px-6 sm:py-14">
           <h1 className="font-display text-4xl font-black leading-tight text-[var(--ink)] sm:text-5xl">
-            La commande locale qui profite à Lyon,
+            La commande locale qui profite aux Lyonnais,
             <span className="text-[var(--olive)]"> pas aux plateformes.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-lg text-lg text-[var(--ink-soft)]">

@@ -42,7 +42,7 @@ export default function HomePage() {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Chercher un restaurant ou un plat..."
+              placeholder="Resto, plat..."
               className="w-full min-w-0 bg-transparent text-sm text-[var(--ink)] outline-none placeholder:text-[var(--ink-soft)]"
             />
             <div className="h-5 w-px shrink-0 bg-[var(--wine)]/15" />

@@ -15,7 +15,7 @@ export default function HomePage() {
       <section className="border-b border-[var(--wine)]/10">
         <div className="relative h-64 overflow-hidden sm:h-96">
           <img
-            src="/hero-chef.jpg"
+            src="/hero-scallop.jpg"
             alt=""
             className="absolute inset-0 h-full w-full object-cover"
           />

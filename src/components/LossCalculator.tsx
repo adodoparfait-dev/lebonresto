@@ -21,7 +21,8 @@ export default function LossCalculator() {
         <h2 className="font-display text-xl font-semibold">Voici combien vous perdez chaque mois</h2>
       </div>
       <p className="mt-2 text-sm text-[var(--cream)]/80">
-        Avec une commission moyenne d'environ {COMMISSION_PERCENT}% sur les plateformes de livraison classiques.
+        Avec une commission moyenne d'environ {COMMISSION_PERCENT}% sur les{" "}
+        <span className="font-semibold text-[var(--olive)]">plateformes de livraison classiques</span>.
       </p>
 
       <div className="mt-5 grid gap-3 sm:grid-cols-2">

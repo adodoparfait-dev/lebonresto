@@ -117,7 +117,7 @@ export default function JoinPage() {
       <div className="mx-auto mt-16 max-w-2xl text-center">
         <FounderCard />
         <p className="mx-auto mt-6 max-w-xl font-display text-lg italic leading-relaxed text-[var(--ink)]">
-          "Tout est parti d'une énième commande sur Uber Eats, et d'un petit calcul : le
+          "Tout est parti d'une énième commande sur <span className="text-[var(--olive)] not-italic">Uber Eats</span>, et d'un petit calcul : le
           restaurateur payait cher pour être noyé parmi des milliers d'autres, sans jamais
           connaître ses clients. Lyon mérite une plateforme pensée pour elle."
         </p>

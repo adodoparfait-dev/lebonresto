@@ -82,7 +82,7 @@ export default function HomePage() {
             <span className="text-[var(--olive)]"> pas aux plateformes.</span>
           </h1>
           <p className="mx-auto mt-5 max-w-lg text-lg text-[var(--ink-soft)]">
-            Click &amp; collect à prix fixe, zéro commission pour les restaurants.
+            De vrais plats de vrais restos lyonnais, prêts à récupérer quand vous voulez.
           </p>
         </div>
       </section>

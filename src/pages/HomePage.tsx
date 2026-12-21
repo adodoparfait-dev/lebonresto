@@ -64,7 +64,7 @@ export default function HomePage() {
           <div className="flex flex-wrap justify-center gap-3">
             <Link
               to="/restaurants"
-              className="rounded-lg bg-[var(--olive)] px-6 py-3 text-sm font-semibold text-white transition hover:brightness-110"
+              className="rounded-lg bg-[var(--wine)] px-6 py-3 text-sm font-semibold text-[var(--cream)] transition hover:bg-[var(--wine-dark)]"
             >
               Découvrir les restaurants
             </Link>
@@ -138,11 +138,11 @@ function Feature({
   description: string;
 }) {
   return (
-    <div className="rounded-xl border border-[var(--olive)]/40 p-6 text-center">
-      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--olive)]/15 text-[var(--olive)]">
+    <div className="rounded-xl border border-[var(--cream)]/15 p-6 text-center">
+      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[var(--cream)]/10 text-[var(--gold)]">
         {icon}
       </div>
-      <h3 className="mt-4 font-display text-lg font-bold text-[var(--olive)]">{title}</h3>
+      <h3 className="mt-4 font-display text-lg font-bold text-[var(--cream)]">{title}</h3>
       <p className="mt-2 text-sm text-[var(--cream)]/80">{description}</p>
     </div>
   );

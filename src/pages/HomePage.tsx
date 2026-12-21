@@ -2,11 +2,13 @@ import { ChevronRight, Clock, MapPin, Search, Smartphone } from "lucide-react";
 import type { FormEvent, ReactNode } from "react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { QUARTIERS } from "../data/restaurants";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 
 export default function HomePage() {
   const navigate = useNavigate();
   const [search, setSearch] = useState("");
+  const [quartier, setQuartier] = useState("");
 
   useDocumentMeta(
     "LeBonResto — Commande locale à Lyon",
@@ -15,7 +17,11 @@ export default function HomePage() {
 
   function handleSearch(e: FormEvent) {
     e.preventDefault();
-    navigate(search.trim() ? `/restaurants?q=${encodeURIComponent(search.trim())}` : "/restaurants");
+    const params = new URLSearchParams();
+    if (search.trim()) params.set("q", search.trim());
+    if (quartier) params.set("quartier", quartier);
+    const qs = params.toString();
+    navigate(qs ? `/restaurants?${qs}` : "/restaurants");
   }
 
   return (
@@ -30,15 +36,28 @@ export default function HomePage() {
           />
           <form
             onSubmit={handleSearch}
-            className="absolute left-1/2 top-2 w-10/12 max-w-xs -translate-x-1/2 flex items-center gap-2 rounded-full bg-white px-4 py-2 shadow-md sm:top-3 sm:max-w-sm"
+            className="absolute left-1/2 top-2 flex w-11/12 max-w-sm -translate-x-1/2 items-center gap-2 rounded-full bg-white px-4 py-2 shadow-md sm:top-3 sm:max-w-md"
           >
             <Search size={16} className="shrink-0 text-[var(--ink-soft)]" />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Chercher un restaurant ou un plat..."
-              className="w-full bg-transparent text-sm text-[var(--ink)] outline-none placeholder:text-[var(--ink-soft)]"
+              className="w-full min-w-0 bg-transparent text-sm text-[var(--ink)] outline-none placeholder:text-[var(--ink-soft)]"
             />
+            <div className="h-5 w-px shrink-0 bg-[var(--wine)]/15" />
+            <select
+              value={quartier}
+              onChange={(e) => setQuartier(e.target.value)}
+              className="shrink-0 bg-transparent text-xs text-[var(--ink-soft)] outline-none"
+            >
+              <option value="">Tous quartiers</option>
+              {QUARTIERS.map((q) => (
+                <option key={q} value={q}>
+                  {q}
+                </option>
+              ))}
+            </select>
           </form>
         </div>
         <div className="mx-auto max-w-6xl px-4 pt-8 text-center sm:px-6">

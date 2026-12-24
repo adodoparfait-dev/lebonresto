@@ -53,49 +53,67 @@ export default function RestaurantsPage() {
       <h1 className="font-display text-3xl font-semibold text-[var(--ink)]">
         Restaurants à Lyon
       </h1>
-      <p className="mt-2 text-[var(--ink-soft)]">
-        {(restaurants ?? []).length} établissements partenaires, click &amp; collect sans frais de livraison.
-      </p>
+      {restaurants !== null && restaurants.length === 0 ? (
+        <p className="mt-2 inline-flex items-center gap-2 rounded-lg bg-[var(--olive)]/10 px-3 py-1.5 text-sm font-medium text-[var(--olive-dark)]">
+          🚀 Lancement à Lyon — les premiers restaurants arrivent très bientôt.
+        </p>
+      ) : (
+        <p className="mt-2 text-[var(--ink-soft)]">
+          {(restaurants ?? []).length} établissements partenaires, click &amp; collect sans frais de livraison.
+        </p>
+      )}
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-        <div className="relative flex-1">
-          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ink-soft)]" />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Chercher un restaurant ou une cuisine..."
-            className="w-full rounded-lg border border-[var(--wine)]/15 bg-white py-2.5 pl-9 pr-4 text-sm outline-none focus:border-[var(--wine)]/40"
-          />
-        </div>
-      </div>
+      {restaurants === null || restaurants.length > 0 ? (
+        <>
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="relative flex-1">
+              <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--ink-soft)]" />
+              <input
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Chercher un restaurant ou une cuisine..."
+                className="w-full rounded-lg border border-[var(--wine)]/15 bg-white py-2.5 pl-9 pr-4 text-sm outline-none focus:border-[var(--wine)]/40"
+              />
+            </div>
+          </div>
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        <FilterChip label="Tous les quartiers" active={quartier === null} onClick={() => setQuartier(null)} />
-        {QUARTIERS.map((q) => (
-          <FilterChip key={q} label={q} active={quartier === q} onClick={() => setQuartier(q)} />
-        ))}
-      </div>
-      <div className="mt-2 flex flex-wrap gap-2">
-        <FilterChip label="Toutes les cuisines" active={cuisine === null} onClick={() => setCuisine(null)} subtle />
-        {CUISINES.map((c) => (
-          <FilterChip key={c} label={c} active={cuisine === c} onClick={() => setCuisine(c)} subtle />
-        ))}
-      </div>
-      <div className="mt-2 flex flex-wrap gap-2">
-        {DIETARY_TAGS.map((tag) => (
-          <FilterChip
-            key={tag}
-            label={tag}
-            active={dietary.includes(tag)}
-            onClick={() => toggleDietary(tag)}
-            subtle
-            accent="olive"
-          />
-        ))}
-      </div>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <FilterChip label="Tous les quartiers" active={quartier === null} onClick={() => setQuartier(null)} />
+            {QUARTIERS.map((q) => (
+              <FilterChip key={q} label={q} active={quartier === q} onClick={() => setQuartier(q)} />
+            ))}
+          </div>
+          <div className="mt-2 flex flex-wrap gap-2">
+            <FilterChip label="Toutes les cuisines" active={cuisine === null} onClick={() => setCuisine(null)} subtle />
+            {CUISINES.map((c) => (
+              <FilterChip key={c} label={c} active={cuisine === c} onClick={() => setCuisine(c)} subtle />
+            ))}
+          </div>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {DIETARY_TAGS.map((tag) => (
+              <FilterChip
+                key={tag}
+                label={tag}
+                active={dietary.includes(tag)}
+                onClick={() => toggleDietary(tag)}
+                subtle
+                accent="olive"
+              />
+            ))}
+          </div>
+        </>
+      ) : null}
 
       {restaurants === null ? (
         <p className="mt-16 text-center text-[var(--ink-soft)]">Chargement des restaurants...</p>
+      ) : restaurants.length === 0 ? (
+        <p className="mt-16 text-center text-[var(--ink-soft)]">
+          On ouvre très bientôt à Lyon — revenez dans quelques jours, ou{" "}
+          <Link to="/rejoindre" className="font-semibold text-[var(--wine)] underline">
+            inscrivez votre restaurant
+          </Link>
+          .
+        </p>
       ) : filtered.length === 0 ? (
         <p className="mt-16 text-center text-[var(--ink-soft)]">
           Aucun restaurant ne correspond à votre recherche.

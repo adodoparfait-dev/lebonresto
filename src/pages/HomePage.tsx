@@ -2,6 +2,7 @@ import { ChevronRight, Clock, MapPin, Search, Smartphone } from "lucide-react";
 import type { FormEvent, ReactNode } from "react";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import Reveal from "../components/Reveal";
 import { QUARTIERS } from "../data/restaurants";
 import { useDocumentMeta } from "../lib/useDocumentMeta";
 
@@ -32,7 +33,7 @@ export default function HomePage() {
           <img
             src="/hero-scallop.jpg"
             alt=""
-            className="absolute inset-0 h-full w-full object-cover object-[center_70%]"
+            className="hero-photo absolute inset-0 h-full w-full object-cover object-[center_70%]"
           />
           <form
             onSubmit={handleSearch}
@@ -76,7 +77,7 @@ export default function HomePage() {
             </Link>
           </div>
         </div>
-        <div className="mx-auto max-w-6xl px-4 py-10 text-center sm:px-6 sm:py-14">
+        <div className="hero-fade-up mx-auto max-w-6xl px-4 py-10 text-center sm:px-6 sm:py-14">
           <h1 className="font-display text-4xl font-black leading-tight text-[var(--ink)] sm:text-5xl">
             La commande locale qui profite aux Lyonnais,
             <span className="text-[var(--olive)]"> pas aux plateformes.</span>
@@ -91,39 +92,47 @@ export default function HomePage() {
       <section className="bg-[var(--wine-dark)] py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid gap-6 sm:grid-cols-3">
-            <Feature
-              icon={<MapPin size={22} />}
-              title="Vrais restos lyonnais"
-              description="Des adresses de quartier, pas des dark kitchens anonymes."
-            />
-            <Feature
-              icon={<Clock size={22} />}
-              title="Prêt à l'heure"
-              description="Vous commandez, on vous dit quand c'est prêt. Zéro attente au comptoir."
-            />
-            <Feature
-              icon={<Smartphone size={22} />}
-              title="Sans frais caché"
-              description="Retrait sur place, pas de frais de livraison sur votre ticket."
-            />
+            <Reveal delay={0}>
+              <Feature
+                icon={<MapPin size={22} />}
+                title="Vrais restos lyonnais"
+                description="Des adresses de quartier, pas des dark kitchens anonymes."
+              />
+            </Reveal>
+            <Reveal delay={120}>
+              <Feature
+                icon={<Clock size={22} />}
+                title="Prêt à l'heure"
+                description="Vous commandez, on vous dit quand c'est prêt. Zéro attente au comptoir."
+              />
+            </Reveal>
+            <Reveal delay={240}>
+              <Feature
+                icon={<Smartphone size={22} />}
+                title="Sans frais caché"
+                description="Retrait sur place, pas de frais de livraison sur votre ticket."
+              />
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
-        <h2 className="font-display text-2xl font-semibold text-[var(--ink)]">
-          Vous tenez un restaurant à Lyon ?
-        </h2>
-        <p className="mx-auto mt-3 max-w-xl text-[var(--ink-soft)]">
-          Prix fixe, zéro commission sur vos ventes, et vos clients qui restent les vôtres.
-        </p>
-        <Link
-          to="/rejoindre"
-          className="mt-6 inline-block rounded-lg bg-[var(--wine)] px-6 py-3 text-sm font-semibold text-[var(--cream)] transition hover:bg-[var(--wine-dark)]"
-        >
-          Voir les formules
-        </Link>
-      </section>
+      <Reveal className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
+        <section>
+          <h2 className="font-display text-2xl font-semibold text-[var(--ink)]">
+            Vous tenez un restaurant à Lyon ?
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-[var(--ink-soft)]">
+            Prix fixe, zéro commission sur vos ventes, et vos clients qui restent les vôtres.
+          </p>
+          <Link
+            to="/rejoindre"
+            className="mt-6 inline-block rounded-lg bg-[var(--wine)] px-6 py-3 text-sm font-semibold text-[var(--cream)] transition hover:scale-[1.03] hover:bg-[var(--wine-dark)]"
+          >
+            Voir les formules
+          </Link>
+        </section>
+      </Reveal>
     </div>
   );
 }

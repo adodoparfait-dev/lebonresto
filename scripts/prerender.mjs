@@ -16,6 +16,9 @@ const PORT = 4873;
 const SUPABASE_URL = "https://gjblolfqxrfwnvgfyfdc.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_PApOaryfyk6LuvZBzbDlAw_RP_DK6Xl";
 
+// Kept in sync with the slugs in src/data/guides.ts
+const GUIDE_SLUGS = ["manger-africain-lyon", "dejeuner-rapide-part-dieu"];
+
 const MIME = {
   ".html": "text/html",
   ".js": "application/javascript",
@@ -70,7 +73,9 @@ async function main() {
     "/mentions",
     "/cgv",
     "/faq",
+    "/guides",
     ...restaurants.map((r) => `/restaurant/${r.id}`),
+    ...GUIDE_SLUGS.map((slug) => `/guide/${slug}`),
   ];
 
   console.log(`Prerendering ${routes.length} routes...`);

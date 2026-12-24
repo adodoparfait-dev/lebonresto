@@ -11,6 +11,8 @@ import MentionsLegalesPage from "./pages/MentionsLegalesPage";
 import CGVPage from "./pages/CGVPage";
 import FaqPage from "./pages/FaqPage";
 import AdminRushPage from "./pages/AdminRushPage";
+import GuidesIndexPage from "./pages/GuidesIndexPage";
+import GuidePage from "./pages/GuidePage";
 
 const NAV = [
   { to: "/", label: "Accueil" },
@@ -112,6 +114,8 @@ export default function App() {
           <Route path="/mentions" element={<MentionsLegalesPage />} />
           <Route path="/cgv" element={<CGVPage />} />
           <Route path="/faq" element={<FaqPage />} />
+          <Route path="/guides" element={<GuidesIndexPage />} />
+          <Route path="/guide/:slug" element={<GuidePage />} />
           <Route path="/admin/rush" element={<AdminRushPage />} />
         </Routes>
       </main>
@@ -133,6 +137,9 @@ export default function App() {
             </Link>
             <Link to="/faq" className="underline hover:text-[var(--wine)]">
               FAQ
+            </Link>
+            <Link to="/guides" className="underline hover:text-[var(--wine)]">
+              Guides
             </Link>
           </div>
         </div>
